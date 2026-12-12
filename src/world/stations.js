@@ -10,50 +10,55 @@ export function buildStations(scene, textures) {
   const group = new THREE.Group();
   scene.add(group);
 
+  const pbrStone = textures.pbr.stoneWall;
+  const pbrWood = textures.pbr.wood;
+  const pbrRoof = textures.pbr.corrugatedIron;
+
   const stoneMat = new THREE.MeshStandardMaterial({
-    color: '#938C80',
-    map: textures.graniteMasonry,
-    bumpMap: textures.stoneBump,
-    bumpScale: 0.24,
+    color: '#5e6059',
+    map: pbrStone.map,
+    normalMap: pbrStone.normalMap,
+    roughnessMap: pbrStone.roughnessMap,
     roughness: 0.88,
   });
   const plasterMat = new THREE.MeshStandardMaterial({
-    color: '#EFE8D6',
-    bumpMap: textures.soilBump,
-    bumpScale: 0.05,
-    roughness: 0.82,
+    color: '#a89f8d',
+    normalMap: textures.pbr.dirt.normalMap,
+    normalScale: new THREE.Vector2(0.25, 0.25),
+    roughness: 0.86,
   });
   const teakMat = new THREE.MeshStandardMaterial({
-    color: '#5A3822',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
-    roughness: 0.84,
+    color: '#463020',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.85,
   });
   const colonialRoofMat = new THREE.MeshStandardMaterial({
-    color: '#AD3B2C',
-    map: textures.corrugatedRoof,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
-    metalness: 0.38,
-    roughness: 0.52,
+    color: '#6e2e24',
+    map: pbrRoof.map,
+    normalMap: pbrRoof.normalMap,
+    roughnessMap: pbrRoof.roughnessMap,
+    metalness: 0.35,
+    roughness: 0.62,
   });
   const tataRoofMat = new THREE.MeshStandardMaterial({
-    color: '#256E48',
-    map: textures.corrugatedRoof,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
-    metalness: 0.38,
-    roughness: 0.52,
+    color: '#214733',
+    map: pbrRoof.map,
+    normalMap: pbrRoof.normalMap,
+    roughnessMap: pbrRoof.roughnessMap,
+    metalness: 0.35,
+    roughness: 0.62,
   });
   const glassMat = new THREE.MeshStandardMaterial({
-    color: '#3D6480',
-    metalness: 0.45,
-    roughness: 0.14,
+    color: '#283d4d',
+    metalness: 0.55,
+    roughness: 0.16,
   });
   const mossMat = new THREE.MeshStandardMaterial({
-    color: '#488834',
-    map: textures.teaFoliage,
+    color: '#1e3318',
+    map: textures.pbr.leafyGrass.map,
+    normalMap: textures.pbr.leafyGrass.normalMap,
     roughness: 0.82,
   });
 

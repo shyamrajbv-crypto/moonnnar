@@ -7,16 +7,9 @@
 import * as THREE from 'three';
 import { clamp, lerp } from '../core/math.js';
 import { LIGHT_PRESETS } from '../core/palette.js';
-import { createReactionBubble } from '../characters/costumes.js';
 
 export function createEwingScenes(ctx) {
   const { spline, world, cast } = ctx;
-
-  // Comic "!" and "HA!" reaction bubbles for S07 bystanders
-  const laughBubbleA = createReactionBubble('HA!');
-  const laughBubbleB = createReactionBubble('!');
-  ctx.scene.add(laughBubbleA, laughBubbleB);
-  laughBubbleA.visible = laughBubbleB.visible = false;
 
   function placeEwingConsist(sDist, t) {
     // 1. Place Ewing Monorail carriage on the central single rail
@@ -52,7 +45,6 @@ export function createEwingScenes(ctx) {
   }
 
   function evaluate(sceneId, t, localT, u) {
-    laughBubbleA.visible = laughBubbleB.visible = false;
     world.ewingTrack.setMode({ visible: true, buried: false, broken: false });
     world.narrowTrack.setVisible(false);
     world.bridges.setModernMode(false);
@@ -195,40 +187,27 @@ export function createEwingScenes(ctx) {
     });
     cast.villagerB.setMood('laugh_open', t, 0.7);
 
-    laughBubbleA.visible = true;
-    laughBubbleA.position.set(
-      cast.villagerA.root.position.x + fStand.right.x * 0.45,
-      cast.villagerA.root.position.y + 2.48 + Math.sin(t * 9) * 0.04,
-      cast.villagerA.root.position.z + fStand.right.z * 0.45
-    );
-    laughBubbleB.visible = true;
-    laughBubbleB.position.set(
-      cast.villagerB.root.position.x + fStand.right.x * 0.52,
-      cast.villagerB.root.position.y + 2.54 + Math.cos(t * 9) * 0.04,
-      cast.villagerB.root.position.z + fStand.right.z * 0.52
-    );
-
-    // Quick whip pan from cart onto the front-3/4 faces of the laughing duo (framed below top badge)
+    // Quick whip pan from cart onto the expressive faces of the laughing duo (no comic speech bubbles)
     const whip = clamp(localT / 0.28, 0, 1);
     const camPos = [
-      cast.villagerA.root.position.x + 2.4 + u * 0.3,
-      cast.villagerA.root.position.y + 1.85,
-      cast.villagerA.root.position.z - 4.8 - u * 0.4,
+      cast.villagerA.root.position.x + 1.9 + u * 0.25,
+      cast.villagerA.root.position.y + 1.66,
+      cast.villagerA.root.position.z - 3.9 - u * 0.35,
     ];
     const lookTarget = [
       lerp(fCar.pos.x, (cast.villagerA.root.position.x + cast.villagerB.root.position.x) * 0.5, whip),
-      cast.villagerA.root.position.y + 1.55,
+      cast.villagerA.root.position.y + 1.42,
       lerp(fCar.pos.z, (cast.villagerA.root.position.z + cast.villagerB.root.position.z) * 0.5, whip),
     ];
     return {
       cam: {
         pos: camPos,
         look: lookTarget,
-        fov: 42,
-        roll: (1 - whip) * 0.075,
+        fov: 40,
+        roll: (1 - whip) * 0.055,
       },
       preset: LIGHT_PRESETS.highlandDay1902,
-      dof: { enabled: true, focus: 4.2, bokeh: 2.6 },
+      dof: { enabled: true, focus: 4.0, bokeh: 1.8 },
       weather: { flood: 0, rain: 0, mistOpacity: 0.2 },
       floodDeform: 0,
       collapse: 0,

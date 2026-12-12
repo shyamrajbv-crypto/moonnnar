@@ -51,6 +51,7 @@ class QuietMIMEHandler(http.server.SimpleHTTPRequestHandler):
         ".mjs": "text/javascript; charset=utf-8",
         ".json": "application/json; charset=utf-8",
         ".glb": "model/gltf-binary",
+        ".hdr": "application/octet-stream",
         ".png": "image/png",
         ".jpg": "image/jpeg",
         ".mp3": "audio/mpeg",

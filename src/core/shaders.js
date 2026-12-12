@@ -1,5 +1,5 @@
-// Custom GLSL shaders for Munnar 3D atmospheric sky, wind-animated tea foliage,
-// Mudirapuzha floodwaters, distant misty hills, and screen-space brush ink outlines.
+// Atmospheric GLSL shaders: overcast misty Munnar sky dome, wind-swaying PBR tea foliage,
+// and dark muddy 1924 floodwater with animated normal-perturbed ripples & FogExp2 matching.
 
 import * as THREE from 'three';
 
@@ -9,11 +9,11 @@ export function createSkyMaterial() {
     depthWrite: false,
     fog: false,
     uniforms: {
-      uTop: { value: new THREE.Color('#2E6FC4') },
-      uMid: { value: new THREE.Color('#72B0E8') },
-      uHorizon: { value: new THREE.Color('#CFE6F4') },
-      uSunDir: { value: new THREE.Vector3(0.4, 0.5, -0.7).normalize() },
-      uSunCol: { value: new THREE.Color('#FFE8BD') },
+      uTop: { value: new THREE.Color('#56646c') },
+      uMid: { value: new THREE.Color('#7c8b91') },
+      uHorizon: { value: new THREE.Color('#9aa8ad') },
+      uSunDir: { value: new THREE.Vector3(0.4, 0.35, -0.7).normalize() },
+      uSunCol: { value: new THREE.Color('#ffd9a8') },
       uStorm: { value: 0.0 },
       uTime: { value: 0.0 },
     },
@@ -45,7 +45,7 @@ export function createSkyMaterial() {
       float fbm(vec2 p) {
         float v = 0.0;
         float a = 0.5;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
           v += a * noise(p);
           p *= 2.03;
           a *= 0.5;
@@ -56,26 +56,29 @@ export function createSkyMaterial() {
       void main() {
         vec3 d = normalize(vDir);
         float h = d.y;
-        vec3 sky = mix(uHorizon, uMid, smoothstep(0.0, 0.22, h));
-        sky = mix(sky, uTop, smoothstep(0.18, 0.78, h));
-        sky = mix(sky, uHorizon * 0.85, smoothstep(0.0, -0.14, h));
+        vec3 sky = mix(uHorizon, uMid, smoothstep(0.0, 0.25, h));
+        sky = mix(sky, uTop, smoothstep(0.20, 0.85, h));
+        sky = mix(sky, uHorizon * 0.78, smoothstep(0.0, -0.18, h));
 
-        // Sculpted stylized cumulus clouds (warm sunlit tops, cool slate-blue undersides)
-        vec2 uv = d.xz / max(0.14, abs(h) + 0.16);
-        float cBase = fbm(uv * 1.15 + vec2(uTime * 0.012, uTime * 0.005));
-        float cDetail = fbm(uv * 2.8 - vec2(uTime * 0.018, 0.0));
-        float cl = cBase * 0.72 + cDetail * 0.28;
-        float cloudMask = smoothstep(0.46 - uStorm * 0.14, 0.66 - uStorm * 0.10, cl) * smoothstep(0.015, 0.24, h);
-        float topShade = smoothstep(0.48, 0.76, cl + h * 0.25);
-        vec3 cloudLit = mix(vec3(0.99, 0.98, 0.95), vec3(0.30, 0.34, 0.42), uStorm);
-        vec3 cloudShadow = mix(vec3(0.70, 0.80, 0.92), vec3(0.18, 0.22, 0.28), uStorm);
-        vec3 cloudCol = mix(cloudShadow, cloudLit, topShade);
-        sky = mix(sky, cloudCol, cloudMask * mix(0.88, 0.92, uStorm));
+        // Dense overcast Munnar stratus & valley cloud layers
+        vec2 uv = d.xz / max(0.16, abs(h) + 0.22);
+        float cBase = fbm(uv * 1.25 + vec2(uTime * 0.008, uTime * 0.003));
+        float cDetail = fbm(uv * 3.1 - vec2(uTime * 0.012, 0.0));
+        float cl = cBase * 0.68 + cDetail * 0.32;
+        float cloudMask = smoothstep(0.36 - uStorm * 0.12, 0.72, cl) * smoothstep(0.01, 0.28, h);
+        vec3 cloudLit = mix(vec3(0.74, 0.78, 0.80), vec3(0.24, 0.28, 0.32), uStorm);
+        vec3 cloudShadow = mix(vec3(0.45, 0.51, 0.55), vec3(0.14, 0.17, 0.20), uStorm);
+        vec3 cloudCol = mix(cloudShadow, cloudLit, smoothstep(0.42, 0.75, cl + h * 0.18));
+        sky = mix(sky, cloudCol, cloudMask * 0.85);
 
-        // Sun disc & Mie scattering glow (suppressed in monsoon storm)
+        // Soft diffused Mie glow behind overcast mist (never harsh cartoon sun)
         float mu = max(0.0, dot(d, normalize(uSunDir)));
-        float sunGlow = pow(mu, 18.0) * 0.45 + smoothstep(0.9965, 0.9994, mu) * 1.15;
+        float sunGlow = pow(mu, 10.0) * 0.24 + pow(mu, 64.0) * 0.35;
         sky += uSunCol * sunGlow * (1.0 - uStorm * 0.92);
+
+        // Thick horizon mist band blending seamlessly with FogExp2
+        float mistBand = exp(-abs(h) * 9.5);
+        sky = mix(sky, uHorizon, mistBand * 0.75);
 
         gl_FragColor = vec4(sky, 1.0);
       }
@@ -83,35 +86,34 @@ export function createSkyMaterial() {
   });
 }
 
-export function createTeaBushMaterial(teaTexture, rimUniforms) {
+export function createTeaBushMaterial(pbrLeaf) {
   const mat = new THREE.MeshStandardMaterial({
     color: '#ffffff',
-    map: teaTexture,
-    roughness: 0.72,
-    metalness: 0.03,
+    map: pbrLeaf.map,
+    normalMap: pbrLeaf.normalMap,
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughnessMap: pbrLeaf.roughnessMap,
+    roughness: 0.78,
+    metalness: 0.02,
   });
   mat.userData.uTime = { value: 0 };
   mat.userData.uWind = { value: 1.0 };
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = mat.userData.uTime;
     shader.uniforms.uWind = mat.userData.uWind;
-    if (rimUniforms) {
-      shader.uniforms.rimDir = rimUniforms.dir;
-      shader.uniforms.rimCol = rimUniforms.col;
-    }
     shader.vertexShader =
       `uniform float uTime, uWind;\n` +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
          vec4 wp4 = modelMatrix * instanceMatrix * vec4(transformed, 1.0);
-         float sway = sin(uTime * 2.1 + wp4.x * 0.55 + wp4.z * 0.43) * 0.045 * uWind;
-         float heightMask = smoothstep(0.15, 0.95, position.y + 0.5);
+         float sway = sin(uTime * 1.9 + wp4.x * 0.55 + wp4.z * 0.43) * 0.035 * uWind;
+         float heightMask = smoothstep(0.15, 0.95, position.y + 0.45);
          transformed.x += sway * heightMask;
-         transformed.z += cos(uTime * 1.7 + wp4.z * 0.6) * 0.025 * uWind * heightMask;`
+         transformed.z += cos(uTime * 1.5 + wp4.z * 0.6) * 0.02 * uWind * heightMask;`
       );
   };
-  mat.customProgramCacheKey = () => 'teaBushWindPBR_v2';
+  mat.customProgramCacheKey = () => 'teaBushPBR_DocV3';
   return mat;
 }
 
@@ -121,37 +123,42 @@ export function createRiverMaterial() {
     uniforms: {
       uTime: { value: 0.0 },
       uFlood: { value: 0.0 },
-      uCleanCol: { value: new THREE.Color('#2E7685') },
-      uFloodCol: { value: new THREE.Color('#66432B') },
-      uFoamCol: { value: new THREE.Color('#DFD8CC') },
-      uFogColor: { value: new THREE.Color('#C9E1EE') },
-      uFogNear: { value: 28.0 },
-      uFogFar: { value: 420.0 },
+      uCleanCol: { value: new THREE.Color('#273a3b') },
+      uFloodCol: { value: new THREE.Color('#3b2e22') },
+      uFoamCol: { value: new THREE.Color('#8f8476') },
+      uFogColor: { value: new THREE.Color('#9aa8ad') },
+      uFogDensity: { value: 0.014 },
+      uSunDir: { value: new THREE.Vector3(0.4, 0.4, -0.7).normalize() },
+      uSunCol: { value: new THREE.Color('#ffd9a8') },
     },
     vertexShader: `
       uniform float uTime, uFlood;
       varying vec2 vUv;
       varying float vWave;
       varying float vDepth;
+      varying vec3 vWorldPos;
       void main() {
         vUv = uv;
         vec3 p = position;
-        float amp = mix(0.04, 0.36, uFlood);
-        float w1 = sin(p.z * 0.45 - uTime * mix(2.2, 6.8, uFlood) + p.x * 0.8);
-        float w2 = cos(p.x * 1.15 - uTime * mix(1.6, 5.2, uFlood) - p.z * 0.3);
+        float amp = mix(0.03, 0.42, uFlood);
+        float w1 = sin(p.z * 0.52 - uTime * mix(2.0, 7.2, uFlood) + p.x * 0.75);
+        float w2 = cos(p.x * 1.25 - uTime * mix(1.4, 5.6, uFlood) - p.z * 0.35);
         p.y += (w1 * 0.6 + w2 * 0.4) * amp;
         vWave = w1 * 0.5 + 0.5;
-        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vWorldPos = wp.xyz;
+        vec4 mv = viewMatrix * wp;
         vDepth = -mv.z;
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
-      uniform float uTime, uFlood, uFogNear, uFogFar;
-      uniform vec3 uCleanCol, uFloodCol, uFoamCol, uFogColor;
+      uniform float uTime, uFlood, uFogDensity;
+      uniform vec3 uCleanCol, uFloodCol, uFoamCol, uFogColor, uSunDir, uSunCol;
       varying vec2 vUv;
       varying float vWave;
       varying float vDepth;
+      varying vec3 vWorldPos;
 
       float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
       float noise(vec2 p) {
@@ -159,52 +166,36 @@ export function createRiverMaterial() {
         return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
                    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
       }
+      float fbm(vec2 p) {
+        return noise(p) * 0.55 + noise(p * 2.2 + 3.7) * 0.3 + noise(p * 4.8 - 1.9) * 0.15;
+      }
 
       void main() {
-        float flowSpeed = mix(0.35, 1.45, uFlood);
-        vec2 uvFlow = vec2(vUv.x * 6.0, vUv.y * 42.0 - uTime * flowSpeed);
-        float n = noise(uvFlow) * 0.6 + noise(uvFlow * 2.3 + 4.1) * 0.4;
+        float flowSpeed = mix(0.45, 1.85, uFlood);
+        vec2 uvFlow = vec2(vWorldPos.x * 0.25 - uTime * flowSpeed, vWorldPos.z * 0.55);
+        float n1 = fbm(uvFlow * 1.6);
+        float n2 = fbm(uvFlow * 3.8 + vec2(uTime * 0.4, -uTime * 0.2));
+
+        // Perturbed ripple normal for wet specular sheen
+        float eps = 0.12;
+        float nx = fbm((uvFlow + vec2(eps, 0.0)) * 2.5) - n1;
+        float nz = fbm((uvFlow + vec2(0.0, eps)) * 2.5) - n1;
+        vec3 N = normalize(vec3(-nx * 2.4, 1.0, -nz * 2.4));
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        vec3 H = normalize(normalize(uSunDir) + V);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+        float spec = pow(max(dot(N, H), 0.0), mix(48.0, 26.0, uFlood)) * 0.55;
+
         vec3 base = mix(uCleanCol, uFloodCol, uFlood);
-        float foamEdge = smoothstep(0.64 - uFlood * 0.18, 0.88, n * 0.7 + vWave * 0.35);
-        // edge foam along banks
-        float bankFoam = smoothstep(0.38, 0.49, abs(vUv.x - 0.5));
-        vec3 col = mix(base, uFoamCol, clamp(foamEdge + bankFoam * 0.65, 0.0, 1.0));
-        float fogK = smoothstep(uFogNear, uFogFar, vDepth);
-        col = mix(col, uFogColor, fogK);
-        gl_FragColor = vec4(col, mix(0.86, 0.96, uFlood));
-      }
-    `,
-  });
-}
+        base *= 0.78 + 0.42 * n2;
+        float foamStreak = smoothstep(0.68 - uFlood * 0.22, 0.88, n1 * 0.68 + vWave * 0.34);
+        float bankFoam = smoothstep(0.40, 0.495, abs(vUv.x - 0.5));
+        vec3 col = mix(base, uFoamCol, clamp(foamStreak * 0.72 + bankFoam * 0.55, 0.0, 0.85));
+        col += mix(uFogColor * 0.45, uSunCol * 0.5, 0.5) * fresnel * 0.45 + uSunCol * spec;
 
-// Screen-space pixel-width ink outline shader (consistent width at any distance)
-export function createScreenInkMaterial(pxWidth = 3.2, colorHex = '#1B1416', resVec2 = new THREE.Vector2(1080, 1920)) {
-  return new THREE.ShaderMaterial({
-    side: THREE.BackSide,
-    uniforms: {
-      res: { value: resVec2 },
-      px: { value: pxWidth },
-      col: { value: new THREE.Color(colorHex) },
-    },
-    vertexShader: `
-      uniform vec2 res;
-      uniform float px;
-      void main() {
-        vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        vec3 vn = normalize(normalMatrix * normal);
-        vec2 d = (projectionMatrix * vec4(vn, 0.0)).xy;
-        float L = length(d);
-        d = L > 1e-5 ? d / L : vec2(0.0);
-        float brush = 0.84 + 0.16 * sin(position.x * 19.0 + position.y * 13.0);
-        c.xy += d * px * (res.y / 1000.0) * brush * 2.0 / res * c.w;
-        c.z += 0.00045 * c.w;
-        gl_Position = c;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 col;
-      void main() {
-        gl_FragColor = vec4(col, 1.0);
+        float fogK = 1.0 - exp(-uFogDensity * uFogDensity * vDepth * vDepth);
+        col = mix(col, uFogColor, clamp(fogK, 0.0, 1.0));
+        gl_FragColor = vec4(col, mix(0.90, 0.98, uFlood));
       }
     `,
   });

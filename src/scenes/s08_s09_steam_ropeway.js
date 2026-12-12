@@ -36,7 +36,7 @@ export function createSteamAndRopewayScenes(ctx) {
 
       // Stationmaster/Engineer standing proudly in open locomotive cab
       cast.locoDriver.setVisible(true);
-      cast.locoDriver.root.position.set(0, 0.78, -1.15);
+      cast.locoDriver.root.position.set(0, 0.58, -1.15);
       cast.locoDriver.root.rotation.y = 0;
       ctx.SR.clipAt(cast.locoDriver, 'idle', t);
       cast.locoDriver.setMood('proud', t, 0.3);

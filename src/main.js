@@ -20,6 +20,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(W, H);
 renderer.shadowMap.enabled = !NO_SHADOW;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.92;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -32,7 +34,7 @@ const post = NO_POST
       setDof: () => {},
       render: () => {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.85;
+        renderer.toneMappingExposure = 0.92;
         renderer.render(scene, camera);
       },
     }

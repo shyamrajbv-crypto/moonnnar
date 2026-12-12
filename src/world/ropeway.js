@@ -10,26 +10,31 @@ export function buildRopeway(scene, textures) {
   const group = new THREE.Group();
   scene.add(group);
 
+  const pbrMetal = textures.pbr.rustyMetal;
+  const pbrWood = textures.pbr.wood;
+
   const steelMat = new THREE.MeshStandardMaterial({
-    color: '#525C66',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
+    color: '#3b3735',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
     metalness: 0.68,
-    roughness: 0.38,
+    roughness: 0.52,
   });
   const wheelMat = new THREE.MeshStandardMaterial({
-    color: '#B53D2B',
-    metalness: 0.35,
-    roughness: 0.45,
+    color: '#6e2b20',
+    normalMap: pbrMetal.normalMap,
+    metalness: 0.42,
+    roughness: 0.54,
   });
   const cableMat = new THREE.LineBasicMaterial({ color: '#1A1C20' });
   const chestMat = new THREE.MeshStandardMaterial({
-    color: '#D2AE78',
+    color: '#8C7456',
     map: textures.teaChest,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.1,
-    roughness: 0.82,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.86,
   });
 
   const startX = railCenterX(CLIFF_Z);

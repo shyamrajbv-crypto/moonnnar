@@ -1,9 +1,12 @@
-// 1024x1024 Canvas2D facial expression decal bank for 3D StickRig heads.
-// Cached once at load; deterministic blink + mood switching inside seek(t).
+// 1024x1024 Semi-Realistic Canvas2D Facial Feature Decal Bank for Articulated 3D Humans.
+// Transparent alpha overlay composited cleanly over natural skin-toned heads.
 
 import * as THREE from 'three';
 
-const INK = '#2A1612';
+const DARK_HAIR = '#1E1714';
+const EYE_WHITE = '#EDE8E0';
+const IRIS_DARK = '#2B1F19';
+const LIP_DARK = 'rgba(72, 38, 30, 0.72)';
 
 function makeFaceCanvas(drawFn) {
   const c = document.createElement('canvas');
@@ -22,76 +25,58 @@ function makeFaceCanvas(drawFn) {
   return tex;
 }
 
-function drawEyes(g, { px = 0, py = 0, rx = 56, ry = 64, lid = 0, squint = false, wide = false, browAngle = 0, blush = true } = {}) {
-  const ex = 132;
-  if (blush) {
-    for (const sd of [-1, 1]) {
-      g.fillStyle = 'rgba(232, 118, 96, 0.24)';
-      g.beginPath();
-      g.ellipse(sd * 195, 118, 42, 24, 0, 0, Math.PI * 2);
-      g.fill();
-    }
-  }
+function drawEyes(g, { px = 0, py = 0, lid = 0.15, squint = false, wide = false, browAngle = 0 } = {}) {
+  const ex = 112;
   for (const sd of [-1, 1]) {
     const x = sd * ex;
     if (squint) {
-      // Happy / laughing curved crescent eyes
-      g.strokeStyle = INK;
-      g.lineWidth = 22;
+      g.strokeStyle = DARK_HAIR;
+      g.lineWidth = 14;
       g.beginPath();
-      g.arc(x, 18, 46, Math.PI + 0.3, -0.3);
+      g.arc(x, 12, 34, Math.PI + 0.35, -0.35);
       g.stroke();
     } else {
-      const rxx = wide ? rx * 1.18 : rx;
-      const ryy = wide ? ry * 1.18 : ry;
-      // White sclera + dark cartoon ink rim (Segment Zero signature look)
-      g.fillStyle = '#FFFFFF';
+      const rx = wide ? 36 : 32;
+      const ry = wide ? 26 : 21;
+      // Subtle almond eye sclera + iris + pupil (semi-realistic proportions)
+      g.fillStyle = EYE_WHITE;
       g.beginPath();
-      g.ellipse(x, 6, rxx, ryy, 0, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = 14;
-      g.stroke();
-
-      // Expressive dark pupil + crisp specular catchlight
-      const pRad = wide ? 22 : 26;
-      const pupX = x + px * 22;
-      const pupY = 6 + py * 18;
-      g.fillStyle = INK;
-      g.beginPath();
-      g.arc(pupX, pupY, pRad, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = '#FFFFFF';
-      g.beginPath();
-      g.arc(pupX - 7, pupY - 8, 7, 0, Math.PI * 2);
+      g.ellipse(x, 0, rx, ry, 0, 0, Math.PI * 2);
       g.fill();
 
-      if (lid > 0) {
-        const lidY = 6 - ryy + ryy * 2 * lid;
-        g.save();
-        g.beginPath();
-        g.ellipse(x, 6, rxx + 2, ryy + 2, 0, 0, Math.PI * 2);
-        g.clip();
-        g.fillStyle = '#F3EFE6';
-        g.fillRect(x - rxx - 10, 6 - ryy - 10, rxx * 2 + 20, ryy * 2 * lid + 10);
-        g.strokeStyle = INK;
-        g.lineWidth = 14;
-        g.beginPath();
-        g.moveTo(x - rxx - 4, lidY);
-        g.lineTo(x + rxx + 4, lidY);
-        g.stroke();
-        g.restore();
-      }
-    }
-    if (browAngle !== 0) {
-      g.strokeStyle = INK;
-      g.lineWidth = 20;
+      const pupX = x + px * 11;
+      const pupY = py * 8;
+      g.fillStyle = IRIS_DARK;
       g.beginPath();
-      const by = -94;
-      g.moveTo(x - 48, by - sd * browAngle * 28);
-      g.lineTo(x + 48, by + sd * browAngle * 28);
+      g.arc(pupX, pupY, 15, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = '#120E0C';
+      g.beginPath();
+      g.arc(pupX, pupY, 8, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = 'rgba(255,255,255,0.65)';
+      g.beginPath();
+      g.arc(pupX - 4, pupY - 5, 3, 0, Math.PI * 2);
+      g.fill();
+
+      // Upper lash line / eyelid crease
+      g.strokeStyle = DARK_HAIR;
+      g.lineWidth = 10;
+      g.beginPath();
+      g.ellipse(x, -2 + lid * 10, rx + 3, ry * 0.9, 0, Math.PI + 0.15, -0.15);
       g.stroke();
     }
+
+    // Natural eyebrows
+    g.strokeStyle = DARK_HAIR;
+    g.lineWidth = 14;
+    g.beginPath();
+    const by = -48;
+    g.moveTo(x - 36, by - sd * browAngle * 16);
+    g.quadraticCurveTo(x, by - 8, x + 36, by + sd * browAngle * 16);
+    g.stroke();
   }
 }
 
@@ -99,123 +84,107 @@ export function createFaceBank() {
   const moods = {
     neutral: makeFaceCanvas((g) => {
       drawEyes(g, { lid: 0.15 });
-      g.strokeStyle = INK;
-      g.lineWidth = 16;
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(-36, 175);
-      g.quadraticCurveTo(0, 186, 36, 175);
+      g.moveTo(-30, 155);
+      g.quadraticCurveTo(0, 162, 30, 155);
       g.stroke();
     }),
 
     focused: makeFaceCanvas((g) => {
-      drawEyes(g, { px: 0.3, py: 0.1, lid: 0.25, browAngle: 0.35 });
-      g.strokeStyle = INK;
-      g.lineWidth = 16;
+      drawEyes(g, { px: 0.25, py: 0.08, lid: 0.22, browAngle: 0.35 });
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(-32, 182);
-      g.lineTo(36, 176);
+      g.moveTo(-28, 160);
+      g.lineTo(30, 156);
       g.stroke();
     }),
 
     proud: makeFaceCanvas((g) => {
-      drawEyes(g, { px: 0.15, lid: 0.2, browAngle: -0.15 });
-      g.strokeStyle = INK;
-      g.lineWidth = 17;
+      drawEyes(g, { px: 0.1, lid: 0.18, browAngle: -0.15 });
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 12;
       g.beginPath();
-      g.moveTo(-48, 170);
-      g.quadraticCurveTo(0, 214, 52, 165);
+      g.moveTo(-36, 152);
+      g.quadraticCurveTo(0, 178, 38, 150);
       g.stroke();
     }),
 
     curious: makeFaceCanvas((g) => {
-      drawEyes(g, { px: 0.45, py: -0.2, wide: true, browAngle: -0.3 });
-      g.strokeStyle = INK;
-      g.lineWidth = 15;
+      drawEyes(g, { px: 0.35, py: -0.15, wide: true, browAngle: -0.3 });
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 10;
       g.beginPath();
-      g.arc(10, 182, 22, 0, Math.PI * 2);
+      g.moveTo(-24, 160);
+      g.quadraticCurveTo(0, 165, 24, 158);
       g.stroke();
     }),
 
     laugh_open: makeFaceCanvas((g) => {
-      drawEyes(g, { squint: true, browAngle: -0.25 });
-      g.fillStyle = INK;
+      drawEyes(g, { squint: true, browAngle: -0.2 });
+      g.fillStyle = '#361B16';
       g.beginPath();
-      g.moveTo(-82, 138);
-      g.lineTo(82, 138);
-      g.quadraticCurveTo(76, 258, 0, 258);
-      g.quadraticCurveTo(-76, 258, -82, 138);
+      g.moveTo(-48, 138);
+      g.lineTo(48, 138);
+      g.quadraticCurveTo(44, 196, 0, 196);
+      g.quadraticCurveTo(-44, 196, -48, 138);
       g.fill();
-      // Upper white teeth band
-      g.fillStyle = '#FFFFFF';
-      g.beginPath();
-      g.rect(-62, 142, 124, 28);
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = 12;
-      g.beginPath();
-      g.moveTo(-82, 138);
-      g.lineTo(82, 138);
-      g.stroke();
-      g.fillStyle = '#D96459';
-      g.beginPath();
-      g.ellipse(0, 224, 42, 22, 0, 0, Math.PI * 2);
-      g.fill();
+      g.fillStyle = '#DDD6CA';
+      g.fillRect(-38, 140, 76, 16);
     }),
 
     smirk: makeFaceCanvas((g) => {
-      drawEyes(g, { px: -0.35, lid: 0.35 });
-      g.strokeStyle = INK;
-      g.lineWidth = 17;
+      drawEyes(g, { px: -0.3, lid: 0.28 });
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(-45, 182);
-      g.quadraticCurveTo(18, 208, 65, 158);
+      g.moveTo(-34, 158);
+      g.quadraticCurveTo(10, 174, 42, 146);
       g.stroke();
     }),
 
     shocked: makeFaceCanvas((g) => {
       drawEyes(g, { wide: true, browAngle: -0.45 });
-      g.fillStyle = INK;
+      g.fillStyle = '#2B1612';
       g.beginPath();
-      g.ellipse(0, 196, 44, 62, 0, 0, Math.PI * 2);
+      g.ellipse(0, 166, 26, 36, 0, 0, Math.PI * 2);
       g.fill();
     }),
 
     panic: makeFaceCanvas((g) => {
-      drawEyes(g, { wide: true, py: -0.2, browAngle: -0.55 });
-      g.fillStyle = INK;
+      drawEyes(g, { wide: true, py: -0.15, browAngle: -0.55 });
+      g.fillStyle = '#2B1612';
       g.beginPath();
-      g.ellipse(0, 198, 56, 72, 0, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = '#E67367';
-      g.beginPath();
-      g.ellipse(0, 240, 32, 18, 0, 0, Math.PI * 2);
+      g.ellipse(0, 168, 34, 44, 0, 0, Math.PI * 2);
       g.fill();
     }),
 
     somber: makeFaceCanvas((g) => {
-      drawEyes(g, { py: 0.35, lid: 0.45, browAngle: -0.35 });
-      g.strokeStyle = INK;
-      g.lineWidth = 16;
+      drawEyes(g, { py: 0.25, lid: 0.4, browAngle: -0.3 });
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(-42, 195);
-      g.quadraticCurveTo(0, 168, 42, 195);
+      g.moveTo(-30, 168);
+      g.quadraticCurveTo(0, 152, 30, 168);
       g.stroke();
     }),
 
     blink: makeFaceCanvas((g) => {
       for (const sd of [-1, 1]) {
-        g.strokeStyle = INK;
-        g.lineWidth = 18;
+        g.strokeStyle = DARK_HAIR;
+        g.lineWidth = 11;
         g.beginPath();
-        g.moveTo(sd * 128 - 42, 12);
-        g.lineTo(sd * 128 + 42, 12);
+        g.moveTo(sd * 112 - 30, 4);
+        g.lineTo(sd * 112 + 30, 4);
         g.stroke();
       }
-      g.strokeStyle = INK;
-      g.lineWidth = 16;
+      g.strokeStyle = LIP_DARK;
+      g.lineWidth = 11;
       g.beginPath();
-      g.moveTo(-36, 178);
-      g.quadraticCurveTo(0, 188, 36, 178);
+      g.moveTo(-28, 158);
+      g.quadraticCurveTo(0, 164, 28, 158);
       g.stroke();
     }),
   };

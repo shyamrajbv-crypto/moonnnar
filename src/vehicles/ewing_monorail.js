@@ -4,56 +4,53 @@
 // - Timber flatbed carrying stenciled K.D.H.P. CO. tea chests + swinging brass kerosene lamp + bullock drawbar.
 
 import * as THREE from 'three';
-import { createScreenInkMaterial } from '../core/shaders.js';
 
 export const SMALL_RAIL_WHEEL_R = 0.24;
 export const BIG_BALANCE_WHEEL_R = 0.78;
-// Negative local X maps to world +X (the open valley dirt track) when travelling north (-Z, yaw ~ PI)
 export const OUTRIGGER_OFFSET_X = -1.38;
 
-export function createEwingMonorail(scene, textures, inkRes = new THREE.Vector2(1080, 1920)) {
+export function createEwingMonorail(scene, textures) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const inkMat = createScreenInkMaterial(1.6, '#231614', inkRes);
-  const addInk = (mesh) => {
-    mesh.add(new THREE.Mesh(mesh.geometry, inkMat));
-    return mesh;
-  };
+  const addInk = (mesh) => mesh;
+  const pbrWood = textures.pbr.wood;
+  const pbrMetal = textures.pbr.rustyMetal;
 
   const timberMat = new THREE.MeshStandardMaterial({
-    color: '#885835',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
-    roughness: 0.84,
-  });
-  const darkWoodMat = new THREE.MeshStandardMaterial({
-    color: '#5A3822',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
+    color: '#6e4e34',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
     roughness: 0.86,
   });
+  const darkWoodMat = new THREE.MeshStandardMaterial({
+    color: '#452e1e',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.88,
+  });
   const ironMat = new THREE.MeshStandardMaterial({
-    color: '#464E56',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
+    color: '#342c28',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
     metalness: 0.72,
-    roughness: 0.36,
+    roughness: 0.52,
   });
   const brassMat = new THREE.MeshStandardMaterial({
-    color: '#E6BA45',
+    color: '#a3853c',
     metalness: 0.88,
-    roughness: 0.22,
+    roughness: 0.28,
   });
   const chestMat = new THREE.MeshStandardMaterial({
-    color: '#D9B57A',
+    color: '#9c835f',
     map: textures.teaChest,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.1,
-    roughness: 0.82,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.84,
   });
 
   // 1. Main longitudinal timber chassis beam above the single central rail

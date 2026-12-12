@@ -10,43 +10,48 @@ export function buildBridges(scene, textures) {
   const group = new THREE.Group();
   scene.add(group);
 
+  const pbrStone = textures.pbr.stoneWall;
+  const pbrMetal = textures.pbr.rustyMetal;
+  const pbrWood = textures.pbr.wood;
+
   const stoneMat = new THREE.MeshStandardMaterial({
-    color: '#8F877C',
-    map: textures.graniteMasonry,
-    bumpMap: textures.stoneBump,
-    bumpScale: 0.24,
+    color: '#5c5e58',
+    map: pbrStone.map,
+    normalMap: pbrStone.normalMap,
+    roughnessMap: pbrStone.roughnessMap,
     roughness: 0.88,
   });
   const alumSteelMat = new THREE.MeshStandardMaterial({
-    color: '#B5BEC7',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
+    color: '#767d84',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
     metalness: 0.68,
-    roughness: 0.38,
+    roughness: 0.45,
   });
   const darkIronMat = new THREE.MeshStandardMaterial({
-    color: '#464D54',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.06,
-    metalness: 0.65,
-    roughness: 0.44,
+    color: '#342b26',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalness: 0.64,
+    roughness: 0.56,
   });
   const timberMat = new THREE.MeshStandardMaterial({
-    color: '#6C462B',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
+    color: '#4e3725',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
     roughness: 0.86,
   });
   const asphaltMat = new THREE.MeshStandardMaterial({
-    color: '#42454B',
-    bumpMap: textures.soilBump,
-    bumpScale: 0.1,
-    roughness: 0.88,
+    color: '#34363b',
+    map: textures.pbr.gravel.map,
+    normalMap: textures.pbr.gravel.normalMap,
+    roughness: 0.86,
   });
-  const stripeMat = new THREE.MeshStandardMaterial({ color: '#FFD60A', roughness: 0.6 });
+  const stripeMat = new THREE.MeshStandardMaterial({ color: '#9c863a', roughness: 0.72 });
 
   // =========================================================================
   // 1. ALUMINIUM BRIDGE (Munnar iconic truss bridge, z = -165)

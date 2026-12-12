@@ -3,72 +3,72 @@
 // animated coupling rods driven by exact wheel rotation (s / R), and volumetric steam plumes.
 
 import * as THREE from 'three';
-import { createScreenInkMaterial } from '../core/shaders.js';
 
 export const LOCO_WHEEL_R = 0.36;
 
-export function createSteamTrain(scene, textures, inkRes = new THREE.Vector2(1080, 1920)) {
-  const inkMat = createScreenInkMaterial(1.5, '#191416', inkRes);
-  const addInk = (mesh) => {
-    mesh.add(new THREE.Mesh(mesh.geometry, inkMat));
-    return mesh;
-  };
+export function createSteamTrain(scene, textures) {
+  const addInk = (mesh) => mesh;
+  const pbrMetal = textures.pbr.rustyMetal;
+  const pbrWood = textures.pbr.wood;
 
   const boilerMat = new THREE.MeshStandardMaterial({
-    color: '#4E5964',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.08,
+    color: '#34393f',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
     metalness: 0.72,
-    roughness: 0.34,
+    roughness: 0.45,
   });
   const tankGreenMat = new THREE.MeshStandardMaterial({
-    color: '#2E704F',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.06,
-    metalness: 0.28,
-    roughness: 0.42,
+    color: '#224532',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalness: 0.32,
+    roughness: 0.48,
   });
   const redFrameMat = new THREE.MeshStandardMaterial({
-    color: '#C6352A',
-    metalness: 0.22,
-    roughness: 0.44,
+    color: '#72261e',
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalness: 0.24,
+    roughness: 0.52,
   });
   const brassMat = new THREE.MeshStandardMaterial({
-    color: '#EBBE46',
+    color: '#a8873a',
     metalness: 0.88,
-    roughness: 0.22,
+    roughness: 0.28,
   });
   const steelTireMat = new THREE.MeshStandardMaterial({
-    color: '#B8C2CC',
+    color: '#889098',
     metalness: 0.88,
-    roughness: 0.24,
+    roughness: 0.26,
   });
   const woodMat = new THREE.MeshStandardMaterial({
-    color: '#7C4F2F',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.12,
-    roughness: 0.82,
+    color: '#523825',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.85,
   });
   const coachMat = new THREE.MeshStandardMaterial({
-    color: '#B24E34',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.1,
-    roughness: 0.65,
+    color: '#6e3424',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.72,
   });
   const roofMat = new THREE.MeshStandardMaterial({
-    color: '#EDE7D9',
-    roughness: 0.68,
+    color: '#9c9689',
+    normalMap: textures.pbr.corrugatedIron.normalMap,
+    roughness: 0.74,
     side: THREE.DoubleSide,
   });
   const coalMat = new THREE.MeshStandardMaterial({
-    color: '#2B2F36',
+    color: '#1b1e22',
     map: textures.coal,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.2,
+    normalMap: textures.pbr.mossyRock.normalMap,
     roughness: 0.88,
   });
 
@@ -215,19 +215,29 @@ export function createSteamTrain(scene, textures, inkRes = new THREE.Vector2(108
     driveWheels.push(pony);
   }
 
-  // Volumetric Steam Puff Emitter attached in world space
+  // Multi-layered Dark Coal Smoke + White Steam Puff Emitters attached in world space
   const steamMat = new THREE.MeshBasicMaterial({
     map: textures.steamPuff,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.68,
+    depthWrite: false,
+  });
+  const smokeMat = new THREE.MeshBasicMaterial({
+    map: textures.coalSmoke,
+    transparent: true,
+    opacity: 0.62,
     depthWrite: false,
   });
   const steamPuffs = [];
-  for (let i = 0; i < 24; i++) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), steamMat.clone());
+  for (let i = 0; i < 32; i++) {
+    const isDarkSmoke = i % 2 === 0;
+    const p = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.2, 1.2),
+      (isDarkSmoke ? smokeMat : steamMat).clone()
+    );
     p.visible = false;
     scene.add(p);
-    steamPuffs.push(p);
+    steamPuffs.push({ mesh: p, isDark: isDarkSmoke });
   }
 
   // =========================================================================
@@ -295,22 +305,22 @@ export function createSteamTrain(scene, textures, inkRes = new THREE.Vector2(108
       r.rod.position.set(r.baseX, 0.274 + LOCO_WHEEL_R + crankY, r.baseZ + crankZ);
     }
 
-    // Deterministic steam puffs trailing backward from chimney top
+    // Multi-layered dark coal smoke + white steam puffs trailing backward from chimney top
     const stackWorld = new THREE.Vector3(0, 2.58, 1.75).applyMatrix4(loco.matrixWorld);
     for (let i = 0; i < steamPuffs.length; i++) {
-      const p = steamPuffs[i];
-      const age = ((timeSec * 1.4 + i / steamPuffs.length) % 1 + 1) % 1;
+      const { mesh: p, isDark } = steamPuffs[i];
+      const age = ((timeSec * 1.35 + i / steamPuffs.length) % 1 + 1) % 1;
       p.visible = loco.visible;
       if (!p.visible) continue;
-      const driftBack = age * 7.5;
+      const driftBack = age * (isDark ? 9.5 : 6.8);
       p.position.set(
-        stackWorld.x - fLoco.tan.x * driftBack + Math.sin(timeSec * 3 + i) * 0.25,
-        stackWorld.y + age * 4.2 + whistleStrength * age * 1.6,
-        stackWorld.z - fLoco.tan.z * driftBack
+        stackWorld.x - fLoco.tan.x * driftBack + Math.sin(timeSec * 2.6 + i) * (0.28 + age * 0.45),
+        stackWorld.y + age * (isDark ? 4.8 : 3.6) + whistleStrength * age * 1.5,
+        stackWorld.z - fLoco.tan.z * driftBack + (isDark ? 0.12 : -0.08)
       );
-      const sc = 0.55 + age * (2.6 + whistleStrength * 1.4);
+      const sc = (isDark ? 0.72 : 0.52) + age * (isDark ? 3.2 : 2.3 + whistleStrength * 1.3);
       p.scale.set(sc, sc, 1);
-      p.material.opacity = (1 - age) * (0.62 + whistleStrength * 0.25);
+      p.material.opacity = (1 - age) * (isDark ? 0.66 : 0.54 + whistleStrength * 0.25);
       p.lookAt(cameraPos);
     }
   }
@@ -324,7 +334,7 @@ export function createSteamTrain(scene, textures, inkRes = new THREE.Vector2(108
       loco.visible = v;
       wagon.car.visible = v;
       coach.car.visible = v;
-      for (const p of steamPuffs) if (!v) p.visible = false;
+      for (const p of steamPuffs) if (!v) p.mesh.visible = false;
     },
   };
 }

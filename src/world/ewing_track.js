@@ -18,47 +18,54 @@ export function buildEwingTrack(scene, spline, textures) {
   const group = new THREE.Group();
   scene.add(group);
 
+  const pbrMetal = textures.pbr.rustyMetal;
+  const pbrWood = textures.pbr.wood;
+  const pbrDirt = textures.pbr.dirt;
+  const pbrStone = textures.pbr.stoneWall;
+
   const railSteelMat = new THREE.MeshStandardMaterial({
-    color: '#9AA4AE',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.04,
-    metalness: 0.78,
-    roughness: 0.34,
+    color: '#2b221e', // rusted dark iron rails
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
+    metalness: 0.72,
+    roughness: 0.65,
   });
   const railCrownMat = new THREE.MeshStandardMaterial({
-    color: '#EEF4FA',
-    metalness: 0.92,
-    roughness: 0.16,
+    color: '#767c82',
+    normalMap: pbrMetal.normalMap,
+    metalness: 0.88,
+    roughness: 0.30,
   });
   const rustedRailMat = new THREE.MeshStandardMaterial({
-    color: '#8A553B',
-    map: textures.lateriteSoil,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.08,
-    metalness: 0.35,
-    roughness: 0.78,
+    color: '#3b261c',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalness: 0.38,
+    roughness: 0.82,
   });
   const sleeperMat = new THREE.MeshStandardMaterial({
-    color: '#8B5D3C',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.12,
-    roughness: 0.86,
+    color: '#543d2b',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.88,
   });
   const dirtPadMat = new THREE.MeshStandardMaterial({
-    color: '#C88E5B',
-    map: textures.lateriteSoil,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.25,
+    color: '#543c2c',
+    map: pbrDirt.map,
+    normalMap: pbrDirt.normalMap,
+    roughnessMap: pbrDirt.roughnessMap,
     roughness: 0.92,
   });
   const milestoneMat = new THREE.MeshStandardMaterial({
-    color: '#E8E0CE',
-    map: textures.graniteMasonry,
-    bumpMap: textures.stoneBump,
-    bumpScale: 0.12,
-    roughness: 0.85,
+    color: '#6e6d66',
+    map: pbrStone.map,
+    normalMap: pbrStone.normalMap,
+    roughnessMap: pbrStone.roughnessMap,
+    roughness: 0.88,
   });
 
   // Build segmented I-rail following the spline (skipping chasm when broken)
@@ -170,15 +177,17 @@ export function buildEwingTrack(scene, spline, textures) {
   const buriedGroup = new THREE.Group();
   const rnd = mulberry32(9902);
   const moundMat = new THREE.MeshStandardMaterial({
-    color: '#7A5236',
-    map: textures.lateriteSoil,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.24,
-    roughness: 0.92,
+    color: '#3d2b1f',
+    map: pbrDirt.map,
+    normalMap: pbrDirt.normalMap,
+    roughnessMap: pbrDirt.roughnessMap,
+    roughness: 0.90,
   });
   const mossMat = new THREE.MeshStandardMaterial({
-    color: '#4E8F36',
-    map: textures.teaFoliage,
+    color: '#1e3318',
+    map: textures.pbr.leafyGrass.map,
+    normalMap: textures.pbr.leafyGrass.normalMap,
+    roughnessMap: textures.pbr.leafyGrass.roughnessMap,
     roughness: 0.82,
   });
   for (let s = 35; s < 160; s += 1.4) {

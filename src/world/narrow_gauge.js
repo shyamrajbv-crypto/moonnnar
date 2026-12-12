@@ -12,32 +12,37 @@ export function buildNarrowGaugeTrack(scene, spline, textures) {
   const group = new THREE.Group();
   scene.add(group);
 
+  const pbrGravel = textures.pbr.gravel;
+  const pbrWood = textures.pbr.wood;
+  const pbrMetal = textures.pbr.rustyMetal;
+
   const ballastMat = new THREE.MeshStandardMaterial({
-    color: '#8C877E',
-    map: textures.ballast,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.24,
+    color: '#6e6a63',
+    map: pbrGravel.map,
+    normalMap: pbrGravel.normalMap,
+    roughnessMap: pbrGravel.roughnessMap,
     roughness: 0.92,
   });
   const sleeperMat = new THREE.MeshStandardMaterial({
-    color: '#5C3C26',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
-    roughness: 0.86,
+    color: '#423022',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.88,
   });
   const railMat = new THREE.MeshStandardMaterial({
-    color: '#7D8791',
-    map: textures.rivetedSteel,
-    bumpMap: textures.metalBump,
-    bumpScale: 0.04,
-    metalness: 0.78,
-    roughness: 0.34,
+    color: '#2b221e',
+    map: pbrMetal.map,
+    normalMap: pbrMetal.normalMap,
+    roughnessMap: pbrMetal.roughnessMap,
+    metalnessMap: pbrMetal.metalnessMap,
+    metalness: 0.72,
+    roughness: 0.62,
   });
   const crownMat = new THREE.MeshStandardMaterial({
-    color: '#EDF3F8',
-    metalness: 0.92,
-    roughness: 0.16,
+    color: '#7a8086',
+    metalness: 0.88,
+    roughness: 0.28,
   });
 
   const segLen = 2.5;

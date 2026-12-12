@@ -4,64 +4,56 @@
 // brass neck bell, and 4-leg articulated walk cycle locked to ground distance (zero hoof slip).
 
 import * as THREE from 'three';
-import { createScreenInkMaterial } from '../core/shaders.js';
 
-export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(1080, 1920)) {
+export function createBullockPair(scene, textures) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const inkMat = createScreenInkMaterial(1.8, '#2A1612', inkRes);
-  const addInk = (mesh) => {
-    mesh.add(new THREE.Mesh(mesh.geometry, inkMat));
-    return mesh;
-  };
-
+  const pbrWood = textures.pbr.wood;
   const yokeWoodMat = new THREE.MeshStandardMaterial({
-    color: '#754C2C',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
-    roughness: 0.84,
+    color: '#6b4d33',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.86,
   });
-  const ropeMat = new THREE.MeshStandardMaterial({ color: '#C8AA76', roughness: 0.92 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: '#E3B846', metalness: 0.88, roughness: 0.22 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: '#96815D', roughness: 0.92 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: '#9E823C', metalness: 0.86, roughness: 0.28 });
 
   function makeSingleBullock(coatHex, hornTilt = 1) {
     const ox = new THREE.Group();
-    const coatMat = new THREE.MeshStandardMaterial({ color: coatHex, roughness: 0.76, metalness: 0.02 });
-    const muzzleMat = new THREE.MeshStandardMaterial({ color: '#332925', roughness: 0.48 });
-    const hornMat = new THREE.MeshStandardMaterial({ color: '#EFE5CC', roughness: 0.35 });
-    const hoofMat = new THREE.MeshStandardMaterial({ color: '#29221F', roughness: 0.42 });
+    const coatMat = new THREE.MeshStandardMaterial({ color: coatHex, roughness: 0.80, metalness: 0.02 });
+    const muzzleMat = new THREE.MeshStandardMaterial({ color: '#29211E', roughness: 0.45 });
+    const hornMat = new THREE.MeshStandardMaterial({ color: '#B5AB94', roughness: 0.42 });
+    const hoofMat = new THREE.MeshStandardMaterial({ color: '#221C19', roughness: 0.45 });
 
-    // Torso barrel
-    const body = addInk(new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 14), coatMat));
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 14), coatMat);
     body.scale.set(0.84, 0.88, 1.65);
     body.position.set(0, 0.96, 0);
     body.castShadow = true;
+    body.receiveShadow = true;
     ox.add(body);
 
-    // Distinct Indian Zebu shoulder hump
-    const hump = addInk(new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), coatMat));
+    const hump = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), coatMat);
     hump.scale.set(0.75, 1.05, 0.95);
     hump.position.set(0, 1.38, 0.38);
     hump.castShadow = true;
     ox.add(hump);
 
-    // Dewlap fold under chest
     const dewlap = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 0.42), coatMat);
     dewlap.position.set(0, 0.72, 0.56);
     dewlap.rotation.x = 0.25;
     ox.add(dewlap);
 
-    // Head pivot (nods gently with stride)
     const headGroup = new THREE.Group();
     headGroup.position.set(0, 1.08, 0.74);
     ox.add(headGroup);
 
-    const skull = addInk(new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), coatMat));
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), coatMat);
     skull.scale.set(0.78, 0.84, 1.32);
     skull.position.set(0, 0.0, 0.16);
     skull.rotation.x = 0.38;
+    skull.castShadow = true;
     headGroup.add(skull);
 
     const muz = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), muzzleMat);
@@ -69,35 +61,31 @@ export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(10
     muz.position.set(0, -0.14, 0.38);
     headGroup.add(muz);
 
-    // Expressive eyes
     for (const sd of [-1, 1]) {
-      const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 6), new THREE.MeshBasicMaterial({ color: '#FFFFFF' }));
+      const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), new THREE.MeshStandardMaterial({ color: '#DCD6CA', roughness: 0.3 }));
       eyeW.position.set(sd * 0.14, 0.06, 0.24);
-      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), new THREE.MeshBasicMaterial({ color: '#1A1311' }));
-      pupil.position.set(sd * 0.155, 0.06, 0.26);
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.020, 8, 6), new THREE.MeshStandardMaterial({ color: '#1A1311', roughness: 0.2 }));
+      pupil.position.set(sd * 0.155, 0.06, 0.258);
       headGroup.add(eyeW, pupil);
 
-      // Drooping ear
       const ear = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), coatMat);
       ear.scale.set(1.5, 0.45, 0.65);
       ear.position.set(sd * 0.24, 0.04, 0.08);
       ear.rotation.z = -sd * 0.35;
       headGroup.add(ear);
 
-      // Sweeping lyre-shaped horns + brass tip caps
       const hornCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(sd * 0.11, 0.16, 0.08),
         new THREE.Vector3(sd * 0.24, 0.34, 0.12),
         new THREE.Vector3(sd * 0.20 * hornTilt, 0.52, 0.22),
       ]);
-      const horn = addInk(new THREE.Mesh(new THREE.TubeGeometry(hornCurve, 10, 0.032, 7, false), hornMat));
+      const horn = new THREE.Mesh(new THREE.TubeGeometry(hornCurve, 10, 0.032, 7, false), hornMat);
       const tipCap = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.08, 8), brassMat);
       tipCap.position.set(sd * 0.20 * hornTilt, 0.54, 0.23);
       tipCap.rotation.x = 0.35;
       headGroup.add(horn, tipCap);
     }
 
-    // Neck bell & collar strap
     const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.028, 6, 18), ropeMat);
     collar.position.set(0, -0.08, -0.02);
     collar.rotation.x = Math.PI / 2 - 0.3;
@@ -108,7 +96,6 @@ export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(10
     bellPivot.add(bell);
     headGroup.add(collar, bellPivot);
 
-    // 4 Articulated Legs (upper + lower + hoof)
     const legs = [];
     const legAnchors = [
       { name: 'FL', x: 0.21, z: 0.48, phase: 0.0 },
@@ -119,14 +106,14 @@ export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(10
     for (const la of legAnchors) {
       const hip = new THREE.Group();
       hip.position.set(la.x, 0.78, la.z);
-      const upper = addInk(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.058, 0.42, 8), coatMat));
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.058, 0.42, 8), coatMat);
       upper.position.y = -0.21;
       upper.castShadow = true;
       hip.add(upper);
 
       const knee = new THREE.Group();
       knee.position.set(0, -0.4, 0);
-      const lower = addInk(new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.042, 0.38, 8), coatMat));
+      const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.042, 0.38, 8), coatMat);
       lower.position.y = -0.19;
       const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.07, 8), hoofMat);
       hoof.position.y = -0.38;
@@ -136,7 +123,6 @@ export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(10
       legs.push({ hip, knee, phase: la.phase });
     }
 
-    // Swishing tail
     const tailPivot = new THREE.Group();
     tailPivot.position.set(0, 1.05, -0.74);
     const tailShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.015, 0.62, 6), coatMat);
@@ -150,18 +136,17 @@ export function createBullockPair(scene, textures, inkRes = new THREE.Vector2(10
     return { ox, headGroup, bellPivot, legs, tailPivot };
   }
 
-  // Pair two bullocks side by side (white Kangayam bullock & russet brown bullock)
-  const oxLeft = makeSingleBullock('#EAE2D3', 1.0);
-  const oxRight = makeSingleBullock('#9A5B36', 0.94);
+  const oxLeft = makeSingleBullock('#A89F91', 1.0);
+  const oxRight = makeSingleBullock('#5C3B28', 0.94);
   oxLeft.ox.position.set(-0.56, 0, 0);
   oxRight.ox.position.set(0.56, 0, 0);
   root.add(oxLeft.ox, oxRight.ox);
 
-  // Carved wooden neck yoke + vertical pegs + central harness ring
   const yoke = new THREE.Group();
   yoke.position.set(0, 1.18, 0.62);
-  const beam = addInk(new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 1.85, 10), yokeWoodMat));
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 1.85, 10), yokeWoodMat);
   beam.rotation.z = Math.PI / 2;
+  beam.castShadow = true;
   yoke.add(beam);
   for (const px of [-0.74, -0.38, 0.38, 0.74]) {
     const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.38, 6), yokeWoodMat);

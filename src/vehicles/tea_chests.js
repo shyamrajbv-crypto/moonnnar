@@ -2,40 +2,35 @@
 // British surveyor brass theodolite on wooden tripod, railway oil lanterns, and hand tools.
 
 import * as THREE from 'three';
-import { createScreenInkMaterial } from '../core/shaders.js';
 
-export function buildHistoricalProps(scene, textures, inkRes = new THREE.Vector2(1080, 1920)) {
-  const inkMat = createScreenInkMaterial(1.6, '#231614', inkRes);
-  const addInk = (m) => {
-    m.add(new THREE.Mesh(m.geometry, inkMat));
-    return m;
-  };
+export function buildHistoricalProps(scene, textures) {
+  const addInk = (m) => m;
+  const pbrWood = textures.pbr.wood;
 
   const chestMat = new THREE.MeshStandardMaterial({
-    color: '#D9B67E',
+    color: '#9c835f',
     map: textures.teaChest,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.1,
-    roughness: 0.82,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.84,
   });
   const sackMat = new THREE.MeshStandardMaterial({
-    color: '#A88F68',
-    map: textures.teakWood,
-    bumpMap: textures.soilBump,
-    bumpScale: 0.12,
+    color: '#6e5e46',
+    map: pbrWood.map,
+    normalMap: textures.pbr.dirt.normalMap,
     roughness: 0.92,
   });
   const woodMat = new THREE.MeshStandardMaterial({
-    color: '#754C2C',
-    map: textures.teakWood,
-    bumpMap: textures.woodBump,
-    bumpScale: 0.14,
-    roughness: 0.84,
+    color: '#573d29',
+    map: pbrWood.map,
+    normalMap: pbrWood.normalMap,
+    roughnessMap: pbrWood.roughnessMap,
+    roughness: 0.86,
   });
   const brassMat = new THREE.MeshStandardMaterial({
-    color: '#E3B946',
+    color: '#a3853c',
     metalness: 0.86,
-    roughness: 0.24,
+    roughness: 0.28,
   });
 
   function createTeaChestStack(count = 5) {
