@@ -154,8 +154,11 @@ def generate_keyframes(storyboard: dict[str, Any], preview_only: bool = False) -
             algorithm_type="dpmsolver++",
         )
         pipe.enable_model_cpu_offload()
-        pipe.enable_vae_slicing()
-        pipe.enable_vae_tiling()
+        if getattr(pipe, "vae", None) is not None:
+            if hasattr(pipe.vae, "enable_slicing"):
+                pipe.vae.enable_slicing()
+            if hasattr(pipe.vae, "enable_tiling"):
+                pipe.vae.enable_tiling()
 
         for i, shot in enumerate(missing, 1):
             out_kf = KEYFRAME_DIR / f"{shot['id']}.png"
@@ -446,7 +449,8 @@ def generate_motion_clips(storyboard: dict[str, Any], motion_mode: str) -> None:
                 tokenizer=None,
                 torch_dtype=torch.float16,
             )
-            ltx_pipe.vae.enable_tiling()
+            if getattr(ltx_pipe, "vae", None) is not None and hasattr(ltx_pipe.vae, "enable_tiling"):
+                ltx_pipe.vae.enable_tiling()
             ltx_pipe.enable_model_cpu_offload()
 
             for idx, shot in enumerate(todo, 1):
