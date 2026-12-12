@@ -1,0 +1,17 @@
+{
+  "name": "moonnnar-kundala-valley-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "still": "node scripts/render.mjs --stills",
+    "preview": "node scripts/render.mjs --preview",
+    "render": "node scripts/render.mjs --final"
+  },
+  "dependencies": {
+    "n8ao": "2.0.1",
+    "postprocessing": "6.39.6",
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}

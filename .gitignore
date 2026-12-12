@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.mp4
+*.wav
+*.mov
+__pycache__/
+.DS_Store

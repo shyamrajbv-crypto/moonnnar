@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8" />
+  <title>Munnar Kundala Valley Railway — 3D Historical Reel</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #121614;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/",
+        "three/examples/jsm/": "./node_modules/three/examples/jsm/",
+        "postprocessing": "./node_modules/postprocessing/build/index.js",
+        "n8ao": "./node_modules/n8ao/dist/N8AO.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

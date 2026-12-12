@@ -1,0 +1,2594 @@
+{
+  "meta": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 60,
+    "dur": 75.651,
+    "clock": "voice",
+    "register": "editorial",
+    "loop": false,
+    "grid": "none",
+    "vo": {
+      "status": "RENDERED",
+      "file": "/data/user/0/ai.antigem/files/home/.antigem/uploads/cb7f1520f38440b2/trainmoonnar.mp3",
+      "rateWps": 1.82
+    }
+  },
+  "objects": [
+    {
+      "id": "tea_rail",
+      "role": "constant",
+      "what": "Iron railway spine cutting through terraced Munnar tea slopes"
+    },
+    {
+      "id": "monorail_rail",
+      "role": "bridge",
+      "what": "Single Vignoles iron rail on sleepers with dirt track"
+    },
+    {
+      "id": "ewing_car",
+      "role": "hero",
+      "what": "1902 bullock-drawn Ewing Monorail tea-chest carriage"
+    },
+    {
+      "id": "ewing_wheel",
+      "role": "hero",
+      "what": "Asymmetric small flanged steel wheel + large spoked balance wheel"
+    },
+    {
+      "id": "steam_loco",
+      "role": "hero",
+      "what": "1908 narrow-gauge 0-4-2T steam locomotive"
+    },
+    {
+      "id": "tea_chest",
+      "role": "prop",
+      "what": "Stenciled K.D.H.P. CO. Munnar plywood tea chest"
+    },
+    {
+      "id": "trestle_bridge",
+      "role": "bridge",
+      "what": "Timber & steel railway trestle bridge destroyed in 1924"
+    }
+  ],
+  "vo": [
+    {
+      "id": "S01",
+      "text": "ഇന്ന് നമ്മൾ കാണുന്ന മൂന്നാറിലെ തേയിലത്തോട്ടങ്ങൾക്കിടയിലൂടെ പണ്ട് ഒരു തീവണ്ടി ഓടിയിരുന്ന കാര്യം നിങ്ങൾക്കറിയാമോ?",
+      "from": 0.033,
+      "to": 5.112,
+      "words": [
+        {
+          "w": "ഇന്ന്",
+          "t": 0.033,
+          "end": 0.282,
+          "mora": 1.8
+        },
+        {
+          "w": "നമ്മൾ",
+          "t": 0.282,
+          "end": 0.562,
+          "mora": 2.9
+        },
+        {
+          "w": "കാണുന്ന",
+          "t": 0.562,
+          "end": 0.983,
+          "mora": 4.2
+        },
+        {
+          "w": "മൂന്നാറിലെ",
+          "t": 0.983,
+          "end": 1.542,
+          "mora": 6.05
+        },
+        {
+          "w": "തേയിലത്തോട്ടങ്ങൾക്കിടയിലൂടെ",
+          "t": 1.542,
+          "end": 2.862,
+          "mora": 15.5
+        },
+        {
+          "w": "പണ്ട്",
+          "t": 2.862,
+          "end": 2.993,
+          "mora": 1.7
+        },
+        {
+          "w": "ഒരു",
+          "t": 3.172,
+          "end": 3.473,
+          "mora": 2.1
+        },
+        {
+          "w": "തീവണ്ടി",
+          "t": 3.473,
+          "end": 3.562,
+          "mora": 4.2
+        },
+        {
+          "w": "ഓടിയിരുന്ന",
+          "t": 3.562,
+          "end": 4.242,
+          "mora": 6.15
+        },
+        {
+          "w": "കാര്യം",
+          "t": 4.242,
+          "end": 4.553,
+          "mora": 3.75
+        },
+        {
+          "w": "നിങ്ങൾക്കറിയാമോ?",
+          "t": 4.553,
+          "end": 5.112,
+          "mora": 8.95
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "text": "ആരും അറിയാതെ മണ്ണടിഞ്ഞുപോയ കേരളത്തിലെ ആ റെയിൽപ്പാതയുടെ കഥയാണിത്!",
+      "from": 5.743,
+      "to": 9.942,
+      "words": [
+        {
+          "w": "ആരും",
+          "t": 5.743,
+          "end": 6.263,
+          "mora": 3.35
+        },
+        {
+          "w": "അറിയാതെ",
+          "t": 6.263,
+          "end": 6.683,
+          "mora": 4.95
+        },
+        {
+          "w": "മണ്ണടിഞ്ഞുപോയ",
+          "t": 6.683,
+          "end": 7.683,
+          "mora": 7.55
+        },
+        {
+          "w": "കേരളത്തിലെ",
+          "t": 7.683,
+          "end": 8.383,
+          "mora": 6.2
+        },
+        {
+          "w": "ആ",
+          "t": 8.383,
+          "end": 8.473,
+          "mora": 1.8
+        },
+        {
+          "w": "റെയിൽപ്പാതയുടെ",
+          "t": 8.473,
+          "end": 9.393,
+          "mora": 7.75
+        },
+        {
+          "w": "കഥയാണിത്!",
+          "t": 9.393,
+          "end": 9.942,
+          "mora": 5.2
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "text": "1902-ലാണ് കണ്ണൻ ദേവൻ മലനിരകളിലെ തേയിലപ്പെട്ടികൾ ടോപ് സ്റ്റേഷനിൽ എത്തിക്കാൻ ബ്രിട്ടീഷുകാർ 35 കിലോമീറ്റർ നീളമുള്ള കുണ്ടള വാലി റെയിൽവേ നിർമ്മിച്ചത്.",
+      "from": 10.703,
+      "to": 20.102,
+      "words": [
+        {
+          "w": "1902-ലാണ്",
+          "t": 10.703,
+          "end": 12.172,
+          "mora": 16.0
+        },
+        {
+          "w": "കണ്ണൻ",
+          "t": 12.332,
+          "end": 12.492,
+          "mora": 2.9
+        },
+        {
+          "w": "ദേവൻ",
+          "t": 12.492,
+          "end": 13.082,
+          "mora": 3.4
+        },
+        {
+          "w": "മലനിരകളിലെ",
+          "t": 13.082,
+          "end": 13.762,
+          "mora": 7.0
+        },
+        {
+          "w": "തേയിലപ്പെട്ടികൾ",
+          "t": 13.762,
+          "end": 14.662,
+          "mora": 8.1
+        },
+        {
+          "w": "ടോപ്",
+          "t": 14.662,
+          "end": 14.752,
+          "mora": 2.2
+        },
+        {
+          "w": "സ്റ്റേഷനിൽ",
+          "t": 14.752,
+          "end": 15.252,
+          "mora": 5.1
+        },
+        {
+          "w": "എത്തിക്കാൻ",
+          "t": 15.252,
+          "end": 15.812,
+          "mora": 5.2
+        },
+        {
+          "w": "ബ്രിട്ടീഷുകാർ",
+          "t": 16.133,
+          "end": 16.832,
+          "mora": 6.95
+        },
+        {
+          "w": "35",
+          "t": 16.832,
+          "end": 17.573,
+          "mora": 9.0
+        },
+        {
+          "w": "കിലോമീറ്റർ",
+          "t": 17.573,
+          "end": 17.953,
+          "mora": 6.6
+        },
+        {
+          "w": "നീളമുള്ള",
+          "t": 17.953,
+          "end": 18.543,
+          "mora": 5.2
+        },
+        {
+          "w": "കുണ്ടള",
+          "t": 18.713,
+          "end": 19.113,
+          "mora": 3.35
+        },
+        {
+          "w": "വാലി",
+          "t": 19.113,
+          "end": 19.282,
+          "mora": 2.85
+        },
+        {
+          "w": "റെയിൽവേ",
+          "t": 19.282,
+          "end": 19.812,
+          "mora": 4.4
+        },
+        {
+          "w": "നിർമ്മിച്ചത്.",
+          "t": 19.812,
+          "end": 20.102,
+          "mora": 4.6
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "text": "തുടക്കത്തിൽ ഇതൊരു സാധാരണ ട്രെയിൻ ആയിരുന്നില്ല.",
+      "from": 20.812,
+      "to": 22.883,
+      "words": [
+        {
+          "w": "തുടക്കത്തിൽ",
+          "t": 20.812,
+          "end": 21.152,
+          "mora": 5.25
+        },
+        {
+          "w": "ഇതൊരു",
+          "t": 21.152,
+          "end": 21.642,
+          "mora": 3.1
+        },
+        {
+          "w": "സാധാരണ",
+          "t": 21.642,
+          "end": 22.192,
+          "mora": 5.7
+        },
+        {
+          "w": "ട്രെയിൻ",
+          "t": 22.192,
+          "end": 22.282,
+          "mora": 2.9
+        },
+        {
+          "w": "ആയിരുന്നില്ല.",
+          "t": 22.282,
+          "end": 22.883,
+          "mora": 6.5
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "text": "ഒരൊറ്റ ഇരുമ്പ് പാളത്തിലൂടെ കാളകൾ വലിച്ചുകൊണ്ടുപോകുന്ന ഇന്ത്യയിലെ ആദ്യത്തെ മോണോറെയിൽ ആയിരുന്നു അത്.",
+      "from": 23.303,
+      "to": 28.363,
+      "words": [
+        {
+          "w": "ഒരൊറ്റ",
+          "t": 23.303,
+          "end": 23.532,
+          "mora": 3.45
+        },
+        {
+          "w": "ഇരുമ്പ്",
+          "t": 23.672,
+          "end": 24.073,
+          "mora": 2.8
+        },
+        {
+          "w": "പാളത്തിലൂടെ",
+          "t": 24.073,
+          "end": 24.712,
+          "mora": 7.05
+        },
+        {
+          "w": "കാളകൾ",
+          "t": 24.712,
+          "end": 25.233,
+          "mora": 4.4
+        },
+        {
+          "w": "വലിച്ചുകൊണ്ടുപോകുന്ന",
+          "t": 25.233,
+          "end": 26.192,
+          "mora": 9.9
+        },
+        {
+          "w": "ഇന്ത്യയിലെ",
+          "t": 26.192,
+          "end": 26.733,
+          "mora": 4.8
+        },
+        {
+          "w": "ആദ്യത്തെ",
+          "t": 26.733,
+          "end": 27.192,
+          "mora": 4.5
+        },
+        {
+          "w": "മോണോറെയിൽ",
+          "t": 27.192,
+          "end": 27.823,
+          "mora": 6.25
+        },
+        {
+          "w": "ആയിരുന്നു",
+          "t": 27.823,
+          "end": 28.273,
+          "mora": 5.15
+        },
+        {
+          "w": "അത്.",
+          "t": 28.273,
+          "end": 28.363,
+          "mora": 1.5
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "text": "ബാലൻസ് തെറ്റാതിരിക്കാൻ ഒരു ചെറിയ ചക്രം ഇരുമ്പ് പാളത്തിലും ഒരു വലിയ ചക്രം മൺപാതയിലുമായി ഓടുന്ന വിചിത്രമായ യൂവിങ് സിസ്റ്റം ആയിരുന്നു ഇതിന്.",
+      "from": 28.803,
+      "to": 36.093,
+      "words": [
+        {
+          "w": "ബാലൻസ്",
+          "t": 28.803,
+          "end": 29.302,
+          "mora": 3.75
+        },
+        {
+          "w": "തെറ്റാതിരിക്കാൻ",
+          "t": 29.302,
+          "end": 30.032,
+          "mora": 7.95
+        },
+        {
+          "w": "ഒരു",
+          "t": 30.032,
+          "end": 30.262,
+          "mora": 2.1
+        },
+        {
+          "w": "ചെറിയ",
+          "t": 30.262,
+          "end": 30.663,
+          "mora": 3.0
+        },
+        {
+          "w": "ചക്രം",
+          "t": 30.663,
+          "end": 31.023,
+          "mora": 2.9
+        },
+        {
+          "w": "ഇരുമ്പ്",
+          "t": 31.023,
+          "end": 31.323,
+          "mora": 2.8
+        },
+        {
+          "w": "പാളത്തിലും",
+          "t": 31.323,
+          "end": 31.802,
+          "mora": 5.75
+        },
+        {
+          "w": "ഒരു",
+          "t": 31.993,
+          "end": 32.182,
+          "mora": 2.1
+        },
+        {
+          "w": "വലിയ",
+          "t": 32.182,
+          "end": 32.542,
+          "mora": 3.0
+        },
+        {
+          "w": "ചക്രം",
+          "t": 32.542,
+          "end": 32.682,
+          "mora": 2.9
+        },
+        {
+          "w": "മൺപാതയിലുമായി",
+          "t": 32.682,
+          "end": 33.703,
+          "mora": 9.25
+        },
+        {
+          "w": "ഓടുന്ന",
+          "t": 33.703,
+          "end": 34.112,
+          "mora": 4.15
+        },
+        {
+          "w": "വിചിത്രമായ",
+          "t": 34.112,
+          "end": 34.843,
+          "mora": 6.2
+        },
+        {
+          "w": "യൂവിങ്",
+          "t": 34.843,
+          "end": 34.943,
+          "mora": 3.2
+        },
+        {
+          "w": "സിസ്റ്റം",
+          "t": 34.943,
+          "end": 35.453,
+          "mora": 3.25
+        },
+        {
+          "w": "ആയിരുന്നു",
+          "t": 35.453,
+          "end": 35.953,
+          "mora": 5.15
+        },
+        {
+          "w": "ഇതിന്.",
+          "t": 35.953,
+          "end": 36.093,
+          "mora": 2.45
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "text": "അന്ന് പലരും ഈ വണ്ടി കണ്ട് ചിരിച്ചു.",
+      "from": 36.512,
+      "to": 38.223,
+      "words": [
+        {
+          "w": "അന്ന്",
+          "t": 36.512,
+          "end": 36.812,
+          "mora": 1.8
+        },
+        {
+          "w": "പലരും",
+          "t": 36.812,
+          "end": 37.182,
+          "mora": 3.55
+        },
+        {
+          "w": "ഈ",
+          "t": 37.182,
+          "end": 37.492,
+          "mora": 1.8
+        },
+        {
+          "w": "വണ്ടി",
+          "t": 37.492,
+          "end": 37.763,
+          "mora": 2.35
+        },
+        {
+          "w": "കണ്ട്",
+          "t": 37.763,
+          "end": 37.862,
+          "mora": 1.7
+        },
+        {
+          "w": "ചിരിച്ചു.",
+          "t": 37.862,
+          "end": 38.223,
+          "mora": 3.35
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "text": "പിന്നീട് 1908-ൽ ഇത് ആവി എൻജിൻ ഓടുന്ന നാരോ ഗേജ് തീവണ്ടിയായി മാറി, മൂന്നാറിൽ നിന്ന് മാട്ടുപ്പെട്ടി വഴി ടോപ് സ്റ്റേഷനിലേക്ക് ചൂളം വിളിച്ചു പാഞ്ഞു.",
+      "from": 38.682,
+      "to": 47.283,
+      "words": [
+        {
+          "w": "പിന്നീട്",
+          "t": 38.682,
+          "end": 39.142,
+          "mora": 3.55
+        },
+        {
+          "w": "1908-ൽ",
+          "t": 39.142,
+          "end": 40.383,
+          "mora": 15.0
+        },
+        {
+          "w": "ഇത്",
+          "t": 40.562,
+          "end": 40.803,
+          "mora": 1.5
+        },
+        {
+          "w": "ആവി",
+          "t": 40.803,
+          "end": 41.093,
+          "mora": 2.8
+        },
+        {
+          "w": "എൻജിൻ",
+          "t": 41.093,
+          "end": 41.343,
+          "mora": 3.2
+        },
+        {
+          "w": "ഓടുന്ന",
+          "t": 41.343,
+          "end": 41.843,
+          "mora": 4.15
+        },
+        {
+          "w": "നാരോ",
+          "t": 41.843,
+          "end": 42.282,
+          "mora": 3.7
+        },
+        {
+          "w": "ഗേജ്",
+          "t": 42.282,
+          "end": 42.502,
+          "mora": 2.2
+        },
+        {
+          "w": "തീവണ്ടിയായി",
+          "t": 42.502,
+          "end": 43.233,
+          "mora": 7.05
+        },
+        {
+          "w": "മാറി,",
+          "t": 43.233,
+          "end": 43.393,
+          "mora": 2.85
+        },
+        {
+          "w": "മൂന്നാറിൽ",
+          "t": 43.682,
+          "end": 44.292,
+          "mora": 5.6
+        },
+        {
+          "w": "നിന്ന്",
+          "t": 44.292,
+          "end": 44.502,
+          "mora": 1.7
+        },
+        {
+          "w": "മാട്ടുപ്പെട്ടി",
+          "t": 44.502,
+          "end": 44.943,
+          "mora": 5.9
+        },
+        {
+          "w": "വഴി",
+          "t": 44.943,
+          "end": 45.403,
+          "mora": 2.0
+        },
+        {
+          "w": "ടോപ്",
+          "t": 45.403,
+          "end": 45.502,
+          "mora": 2.2
+        },
+        {
+          "w": "സ്റ്റേഷനിലേക്ക്",
+          "t": 45.502,
+          "end": 46.383,
+          "mora": 7.1
+        },
+        {
+          "w": "ചൂളം",
+          "t": 46.383,
+          "end": 46.483,
+          "mora": 3.4
+        },
+        {
+          "w": "വിളിച്ചു",
+          "t": 46.483,
+          "end": 46.992,
+          "mora": 3.35
+        },
+        {
+          "w": "പാഞ്ഞു.",
+          "t": 46.992,
+          "end": 47.283,
+          "mora": 3.2
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "text": "അവിടെനിന്ന് അഞ്ച് കിലോമീറ്റർ താഴെ തമിഴ്നാട്ടിലെ കൊട്ടകുടിയിലേക്ക് റോപ്‌വേ വഴിയാണ് തേയിലപ്പെട്ടികൾ ഇറക്കിയിരുന്നത്.",
+      "from": 47.742,
+      "to": 53.483,
+      "words": [
+        {
+          "w": "അവിടെനിന്ന്",
+          "t": 47.742,
+          "end": 48.333,
+          "mora": 4.8
+        },
+        {
+          "w": "അഞ്ച്",
+          "t": 48.333,
+          "end": 48.583,
+          "mora": 1.8
+        },
+        {
+          "w": "കിലോമീറ്റർ",
+          "t": 48.583,
+          "end": 49.172,
+          "mora": 6.6
+        },
+        {
+          "w": "താഴെ",
+          "t": 49.172,
+          "end": 49.583,
+          "mora": 2.85
+        },
+        {
+          "w": "തമിഴ്നാട്ടിലെ",
+          "t": 49.583,
+          "end": 50.282,
+          "mora": 6.55
+        },
+        {
+          "w": "കൊട്ടകുടിയിലേക്ക്",
+          "t": 50.282,
+          "end": 51.032,
+          "mora": 7.9
+        },
+        {
+          "w": "റോപ്‌വേ",
+          "t": 51.032,
+          "end": 51.282,
+          "mora": 4.05
+        },
+        {
+          "w": "വഴിയാണ്",
+          "t": 51.282,
+          "end": 51.913,
+          "mora": 4.2
+        },
+        {
+          "w": "തേയിലപ്പെട്ടികൾ",
+          "t": 51.913,
+          "end": 52.642,
+          "mora": 8.1
+        },
+        {
+          "w": "ഇറക്കിയിരുന്നത്.",
+          "t": 52.642,
+          "end": 53.483,
+          "mora": 7.15
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "പക്ഷേ 1924-ലെ ആ ഭീകരമായ തൊണ്ണൂറ്റൊൻപതിലെ വെള്ളപ്പൊക്കത്തിൽ മൂന്നാറിലെ മലയിടിഞ്ഞ് പാളങ്ങളും പാലങ്ങളും പൂർണ്ണമായി ഒലിച്ചുപോയി.",
+      "from": 53.922,
+      "to": 62.593,
+      "words": [
+        {
+          "w": "പക്ഷേ",
+          "t": 53.922,
+          "end": 54.312,
+          "mora": 3.2
+        },
+        {
+          "w": "1924-ലെ",
+          "t": 54.452,
+          "end": 56.083,
+          "mora": 17.0
+        },
+        {
+          "w": "ആ",
+          "t": 56.083,
+          "end": 56.383,
+          "mora": 1.8
+        },
+        {
+          "w": "ഭീകരമായ",
+          "t": 56.383,
+          "end": 57.112,
+          "mora": 6.7
+        },
+        {
+          "w": "തൊണ്ണൂറ്റൊൻപതിലെ",
+          "t": 57.112,
+          "end": 57.903,
+          "mora": 8.1
+        },
+        {
+          "w": "വെള്ളപ്പൊക്കത്തിൽ",
+          "t": 57.903,
+          "end": 58.562,
+          "mora": 6.95
+        },
+        {
+          "w": "മൂന്നാറിലെ",
+          "t": 58.852,
+          "end": 59.462,
+          "mora": 6.05
+        },
+        {
+          "w": "മലയിടിഞ്ഞ്",
+          "t": 59.462,
+          "end": 60.103,
+          "mora": 4.7
+        },
+        {
+          "w": "പാളങ്ങളും",
+          "t": 60.262,
+          "end": 60.903,
+          "mora": 5.75
+        },
+        {
+          "w": "പാലങ്ങളും",
+          "t": 60.903,
+          "end": 61.492,
+          "mora": 5.75
+        },
+        {
+          "w": "പൂർണ്ണമായി",
+          "t": 61.492,
+          "end": 61.962,
+          "mora": 6.6
+        },
+        {
+          "w": "ഒലിച്ചുപോയി.",
+          "t": 61.962,
+          "end": 62.593,
+          "mora": 6.3
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "പിന്നീട് ആ പാത ഒരിക്കലും പുനർനിർമ്മിച്ചില്ല.",
+      "from": 63.112,
+      "to": 65.582,
+      "words": [
+        {
+          "w": "പിന്നീട്",
+          "t": 63.112,
+          "end": 63.562,
+          "mora": 3.55
+        },
+        {
+          "w": "ആ",
+          "t": 63.712,
+          "end": 63.922,
+          "mora": 1.8
+        },
+        {
+          "w": "പാത",
+          "t": 63.922,
+          "end": 64.332,
+          "mora": 2.85
+        },
+        {
+          "w": "ഒരിക്കലും",
+          "t": 64.332,
+          "end": 64.672,
+          "mora": 5.0
+        },
+        {
+          "w": "പുനർനിർമ്മിച്ചില്ല.",
+          "t": 64.672,
+          "end": 65.582,
+          "mora": 8.15
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "ഇന്നും ടാറ്റാ ടീ ഓഫീസായി മാറിയ പഴയ മൂന്നാർ സ്റ്റേഷനും റോഡ് പാലമായ അലുമിനിയം ബ്രിഡ്ജും ടോപ് സ്റ്റേഷനിലെ അവശിഷ്ടങ്ങളും ആ മറഞ്ഞുപോയ തീവണ്ടിയുടെ കഥ പറയുന്നു.",
+      "from": 66.103,
+      "to": 75.252,
+      "words": [
+        {
+          "w": "ഇന്നും",
+          "t": 66.103,
+          "end": 66.532,
+          "mora": 3.0
+        },
+        {
+          "w": "ടാറ്റാ",
+          "t": 66.532,
+          "end": 66.862,
+          "mora": 4.05
+        },
+        {
+          "w": "ടീ",
+          "t": 66.862,
+          "end": 67.052,
+          "mora": 1.85
+        },
+        {
+          "w": "ഓഫീസായി",
+          "t": 67.052,
+          "end": 67.493,
+          "mora": 6.5
+        },
+        {
+          "w": "മാറിയ",
+          "t": 67.493,
+          "end": 68.093,
+          "mora": 3.85
+        },
+        {
+          "w": "പഴയ",
+          "t": 68.093,
+          "end": 68.293,
+          "mora": 3.0
+        },
+        {
+          "w": "മൂന്നാർ",
+          "t": 68.293,
+          "end": 68.873,
+          "mora": 4.6
+        },
+        {
+          "w": "സ്റ്റേഷനും",
+          "t": 68.873,
+          "end": 69.263,
+          "mora": 5.1
+        },
+        {
+          "w": "റോഡ്",
+          "t": 69.543,
+          "end": 69.892,
+          "mora": 2.2
+        },
+        {
+          "w": "പാലമായ",
+          "t": 69.892,
+          "end": 70.403,
+          "mora": 5.7
+        },
+        {
+          "w": "അലുമിനിയം",
+          "t": 70.403,
+          "end": 71.073,
+          "mora": 5.65
+        },
+        {
+          "w": "ബ്രിഡ്ജും",
+          "t": 71.073,
+          "end": 71.272,
+          "mora": 3.25
+        },
+        {
+          "w": "ടോപ്",
+          "t": 71.612,
+          "end": 71.832,
+          "mora": 2.2
+        },
+        {
+          "w": "സ്റ്റേഷനിലെ",
+          "t": 71.832,
+          "end": 72.362,
+          "mora": 5.55
+        },
+        {
+          "w": "അവശിഷ്ടങ്ങളും",
+          "t": 72.362,
+          "end": 73.093,
+          "mora": 7.35
+        },
+        {
+          "w": "ആ",
+          "t": 73.333,
+          "end": 73.552,
+          "mora": 1.8
+        },
+        {
+          "w": "മറഞ്ഞുപോയ",
+          "t": 73.552,
+          "end": 74.192,
+          "mora": 6.2
+        },
+        {
+          "w": "തീവണ്ടിയുടെ",
+          "t": 74.192,
+          "end": 74.782,
+          "mora": 6.2
+        },
+        {
+          "w": "കഥ",
+          "t": 74.782,
+          "end": 74.933,
+          "mora": 2.0
+        },
+        {
+          "w": "പറയുന്നു.",
+          "t": 74.933,
+          "end": 75.252,
+          "mora": 4.35
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook_tea_valley",
+      "lineId": "S01",
+      "start": 0.0,
+      "end": 5.42,
+      "beats": {
+        "enter": 0.0,
+        "speak": 0.033,
+        "mid": 2.573,
+        "end": 5.112
+      },
+      "cueRef": {
+        "speak": "S01.start",
+        "end": "S01.end"
+      },
+      "cameraNote": "high crane swoop over emerald Munnar tea slopes",
+      "reads": [
+        {
+          "what": "S01 visual & narration read",
+          "from": 0.15,
+          "to": 5.112
+        }
+      ],
+      "transitionOut": {
+        "type": "scale_through",
+        "dur": 0.45,
+        "why": "zoom through tea bush onto buried rail",
+        "bridge": "tea_rail"
+      }
+    },
+    {
+      "id": "buried_rails",
+      "lineId": "S02",
+      "start": 5.42,
+      "end": 10.32,
+      "beats": {
+        "enter": 5.42,
+        "speak": 5.743,
+        "mid": 7.843,
+        "end": 9.942
+      },
+      "cueRef": {
+        "speak": "S02.start",
+        "end": "S02.end"
+      },
+      "cameraNote": "low macro push along mossy buried iron rail",
+      "reads": [
+        {
+          "what": "S02 visual & narration read",
+          "from": 5.57,
+          "to": 9.942
+        }
+      ],
+      "transitionOut": {
+        "type": "time_cut",
+        "dur": 0.4,
+        "why": "earth brushes away into 1902 construction",
+        "bridge": "tea_rail"
+      }
+    },
+    {
+      "id": "construction_1902",
+      "lineId": "S03",
+      "start": 10.32,
+      "end": 20.45,
+      "beats": {
+        "enter": 10.32,
+        "speak": 10.703,
+        "mid": 15.402,
+        "end": 20.102,
+        "year1902": 10.703,
+        "kundala": 18.713
+      },
+      "cueRef": {
+        "speak": "S03.start",
+        "end": "S03.end"
+      },
+      "cameraNote": "wide pan across 1902 Kannan Devan hill builders & map",
+      "reads": [
+        {
+          "what": "S03 visual & narration read",
+          "from": 10.47,
+          "to": 20.102
+        }
+      ],
+      "transitionOut": {
+        "type": "match_on_position",
+        "dur": 0.45,
+        "why": "match on iron rail into monorail reveal",
+        "bridge": "tea_rail"
+      }
+    },
+    {
+      "id": "monorail_reveal",
+      "lineId": "S04",
+      "start": 20.45,
+      "end": 23.09,
+      "beats": {
+        "enter": 20.45,
+        "speak": 20.812,
+        "mid": 21.848,
+        "end": 22.883
+      },
+      "cueRef": {
+        "speak": "S04.start",
+        "end": "S04.end"
+      },
+      "cameraNote": "low tilt down onto single iron monorail",
+      "reads": [
+        {
+          "what": "S04 visual & narration read",
+          "from": 20.6,
+          "to": 22.883
+        }
+      ],
+      "transitionOut": {
+        "type": "next_step",
+        "dur": 0.35,
+        "why": "rail leads directly forward to yoke & bullocks",
+        "bridge": "monorail_rail"
+      }
+    },
+    {
+      "id": "bullock_monorail",
+      "lineId": "S05",
+      "start": 23.09,
+      "end": 28.58,
+      "beats": {
+        "enter": 23.09,
+        "speak": 23.303,
+        "mid": 25.833,
+        "end": 28.363
+      },
+      "cueRef": {
+        "speak": "S05.start",
+        "end": "S05.end"
+      },
+      "cameraNote": "parallel dolly tracking bullocks pulling monorail",
+      "reads": [
+        {
+          "what": "S05 visual & narration read",
+          "from": 23.24,
+          "to": 28.363
+        }
+      ],
+      "transitionOut": {
+        "type": "scale_through",
+        "dur": 0.4,
+        "why": "drop down to asymmetric Ewing wheels",
+        "bridge": "ewing_car"
+      }
+    },
+    {
+      "id": "ewing_wheel_closeup",
+      "lineId": "S06",
+      "start": 28.58,
+      "end": 36.3,
+      "beats": {
+        "enter": 28.58,
+        "speak": 28.803,
+        "mid": 32.448,
+        "end": 36.093,
+        "ewing": 34.843
+      },
+      "cueRef": {
+        "speak": "S06.start",
+        "end": "S06.end"
+      },
+      "cameraNote": "ECU wheel split: small rail wheel vs huge mud wheel",
+      "reads": [
+        {
+          "what": "S06 visual & narration read",
+          "from": 28.73,
+          "to": 36.093
+        }
+      ],
+      "transitionOut": {
+        "type": "whip_pan",
+        "dur": 0.28,
+        "why": "whip pan to laughing bystanders watching cart",
+        "bridge": "ewing_wheel"
+      }
+    },
+    {
+      "id": "bystanders_laugh",
+      "lineId": "S07",
+      "start": 36.3,
+      "end": 38.45,
+      "beats": {
+        "enter": 36.3,
+        "speak": 36.512,
+        "mid": 37.367,
+        "end": 38.223
+      },
+      "cueRef": {
+        "speak": "S07.start",
+        "end": "S07.end"
+      },
+      "cameraNote": "medium 2-shot of laughing villagers pointing",
+      "reads": [
+        {
+          "what": "S07 visual & narration read",
+          "from": 36.45,
+          "to": 38.223
+        }
+      ],
+      "transitionOut": {
+        "type": "push_flash",
+        "dur": 0.35,
+        "why": "steam blast wipes 1902 into 1908 steam locomotive",
+        "bridge": "tea_rail"
+      }
+    },
+    {
+      "id": "steam_1908",
+      "lineId": "S08",
+      "start": 38.45,
+      "end": 47.51,
+      "beats": {
+        "enter": 38.45,
+        "speak": 38.682,
+        "mid": 42.983,
+        "end": 47.283,
+        "year1908": 39.142,
+        "whistle": 46.383
+      },
+      "cueRef": {
+        "speak": "S08.start",
+        "end": "S08.end"
+      },
+      "cameraNote": "hero low 3/4 tracking beside 1908 narrow-gauge steam train",
+      "reads": [
+        {
+          "what": "S08 visual & narration read",
+          "from": 38.6,
+          "to": 47.283
+        }
+      ],
+      "transitionOut": {
+        "type": "next_step",
+        "dur": 0.45,
+        "why": "crane up Top Station mast onto cliff ropeway",
+        "bridge": "steam_loco"
+      }
+    },
+    {
+      "id": "ropeway_kottakudi",
+      "lineId": "S09",
+      "start": 47.51,
+      "end": 53.7,
+      "beats": {
+        "enter": 47.51,
+        "speak": 47.742,
+        "mid": 50.612,
+        "end": 53.483,
+        "ropeway": 51.032
+      },
+      "cueRef": {
+        "speak": "S09.start",
+        "end": "S09.end"
+      },
+      "cameraNote": "dramatic cliff-edge tilt down 5km Kottakudi ropeway",
+      "reads": [
+        {
+          "what": "S09 visual & narration read",
+          "from": 47.66,
+          "to": 53.483
+        }
+      ],
+      "transitionOut": {
+        "type": "time_cut",
+        "dur": 0.4,
+        "why": "storm darkness slams in on 1924 flood turn",
+        "bridge": "tea_chest"
+      }
+    },
+    {
+      "id": "flood_1924",
+      "lineId": "S10",
+      "start": 53.7,
+      "end": 62.85,
+      "beats": {
+        "enter": 53.7,
+        "speak": 53.922,
+        "mid": 58.258,
+        "end": 62.593,
+        "flood1924": 54.452,
+        "collapse": 61.962
+      },
+      "cueRef": {
+        "speak": "S10.start",
+        "end": "S10.end"
+      },
+      "cameraNote": "vertigo dolly-zoom + shake as 1924 flood breaks bridge",
+      "reads": [
+        {
+          "what": "S10 visual & narration read",
+          "from": 53.85,
+          "to": 62.593
+        }
+      ],
+      "transitionOut": {
+        "type": "dissolve_mist",
+        "dur": 0.5,
+        "why": "monsoon mist clears onto silent broken chasm",
+        "bridge": "trestle_bridge"
+      }
+    },
+    {
+      "id": "never_rebuilt",
+      "lineId": "S11",
+      "start": 62.85,
+      "end": 65.84,
+      "beats": {
+        "enter": 62.85,
+        "speak": 63.112,
+        "mid": 64.347,
+        "end": 65.582
+      },
+      "cueRef": {
+        "speak": "S11.start",
+        "end": "S11.end"
+      },
+      "cameraNote": "slow mournful pull-back over twisted rail at chasm",
+      "reads": [
+        {
+          "what": "S11 visual & narration read",
+          "from": 63.0,
+          "to": 65.582
+        }
+      ],
+      "transitionOut": {
+        "type": "time_cut",
+        "dur": 0.45,
+        "why": "present-day sun warms old Munnar station walls",
+        "bridge": "tea_rail"
+      }
+    },
+    {
+      "id": "living_remnants",
+      "lineId": "S12",
+      "start": 65.84,
+      "end": 75.651,
+      "beats": {
+        "enter": 65.84,
+        "speak": 66.103,
+        "mid": 70.677,
+        "end": 75.252,
+        "tatatea": 66.532,
+        "alum": 70.403,
+        "topruins": 72.362
+      },
+      "cueRef": {
+        "speak": "S12.start",
+        "end": "S12.end"
+      },
+      "cameraNote": "aerial glide linking Tata Tea office, Aluminium Bridge & Top Station ruins",
+      "reads": [
+        {
+          "what": "S12 visual & narration read",
+          "from": 65.99,
+          "to": 75.252
+        }
+      ]
+    }
+  ],
+  "cuts": [
+    5.42,
+    10.32,
+    20.45,
+    23.09,
+    28.58,
+    36.3,
+    38.45,
+    47.51,
+    53.7,
+    62.85,
+    65.84
+  ],
+  "hero": {
+    "t": 54.452,
+    "what": "1924 Flood of '99 tearing down Munnar hills and washing away the railway bridges"
+  },
+  "silences": [
+    {
+      "from": 20.102,
+      "to": 20.812
+    },
+    {
+      "from": 53.483,
+      "to": 53.922
+    },
+    {
+      "from": 62.593,
+      "to": 63.112
+    }
+  ],
+  "sfx": [
+    {
+      "at": "hook_tea_valley.enter",
+      "offset": 0.1,
+      "src": "wind_tea_valley",
+      "gain": 0.18,
+      "why": "establish misty valley"
+    },
+    {
+      "at": "buried_rails.speak",
+      "offset": 0.0,
+      "src": "earth_chime",
+      "gain": 0.22,
+      "why": "uncover buried rail"
+    },
+    {
+      "at": "construction_1902.year1902",
+      "offset": 0.0,
+      "src": "pickaxe_clink",
+      "gain": 0.2,
+      "why": "1902 track laying"
+    },
+    {
+      "at": "monorail_reveal.speak",
+      "offset": 0.05,
+      "src": "iron_rail_ring",
+      "gain": 0.25,
+      "why": "single iron rail reveal"
+    },
+    {
+      "at": "bullock_monorail.speak",
+      "offset": 0.1,
+      "src": "bullock_bells",
+      "gain": 0.22,
+      "why": "bullock yoke & hooves"
+    },
+    {
+      "at": "ewing_wheel_closeup.speak",
+      "offset": 0.0,
+      "src": "wheel_clack",
+      "gain": 0.2,
+      "why": "asymmetric Ewing wheel roll"
+    },
+    {
+      "at": "bystanders_laugh.speak",
+      "offset": 0.0,
+      "src": "chuckle_crowd",
+      "gain": 0.16,
+      "why": "villagers laughing"
+    },
+    {
+      "at": "steam_1908.year1908",
+      "offset": 0.1,
+      "src": "steam_chuff",
+      "gain": 0.26,
+      "why": "1908 narrow-gauge steam chuff"
+    },
+    {
+      "at": "steam_1908.whistle",
+      "offset": -0.1,
+      "src": "steam_whistle",
+      "gain": 0.3,
+      "why": "steam whistle on choolam vilichu"
+    },
+    {
+      "at": "ropeway_kottakudi.ropeway",
+      "offset": 0.0,
+      "src": "ropeway_pulley",
+      "gain": 0.2,
+      "why": "Kottakudi aerial ropeway"
+    },
+    {
+      "at": "flood_1924.flood1924",
+      "offset": -0.05,
+      "src": "thunder_landslide",
+      "gain": 0.35,
+      "why": "payoff impact 1924 flood"
+    },
+    {
+      "at": "flood_1924.collapse",
+      "offset": 0.0,
+      "src": "bridge_crash_water",
+      "gain": 0.32,
+      "why": "bridge washout"
+    },
+    {
+      "at": "never_rebuilt.speak",
+      "offset": 0.2,
+      "src": "quiet_drip",
+      "gain": 0.12,
+      "why": "somber aftermath"
+    },
+    {
+      "at": "living_remnants.end",
+      "offset": -0.5,
+      "src": "distant_whistle_echo",
+      "gain": 0.2,
+      "why": "ghostly bookend echo"
+    }
+  ],
+  "captions": [
+    {
+      "from": 0.033,
+      "to": 2.862,
+      "text": "ഇന്ന് നമ്മൾ കാണുന്ന മൂന്നാറിലെ തേയിലത്തോട്ടങ്ങൾക്കിടയിലൂടെ",
+      "src": "vo:S01",
+      "words": [
+        {
+          "w": "ഇന്ന്",
+          "t": 0.033,
+          "end": 0.282,
+          "mora": 1.8
+        },
+        {
+          "w": "നമ്മൾ",
+          "t": 0.282,
+          "end": 0.562,
+          "mora": 2.9
+        },
+        {
+          "w": "കാണുന്ന",
+          "t": 0.562,
+          "end": 0.983,
+          "mora": 4.2
+        },
+        {
+          "w": "മൂന്നാറിലെ",
+          "t": 0.983,
+          "end": 1.542,
+          "mora": 6.05
+        },
+        {
+          "w": "തേയിലത്തോട്ടങ്ങൾക്കിടയിലൂടെ",
+          "t": 1.542,
+          "end": 2.862,
+          "mora": 15.5
+        }
+      ]
+    },
+    {
+      "from": 2.862,
+      "to": 5.292,
+      "text": "പണ്ട് ഒരു തീവണ്ടി ഓടിയിരുന്ന കാര്യം നിങ്ങൾക്കറിയാമോ?",
+      "src": "vo:S01",
+      "words": [
+        {
+          "w": "പണ്ട്",
+          "t": 2.862,
+          "end": 2.993,
+          "mora": 1.7
+        },
+        {
+          "w": "ഒരു",
+          "t": 3.172,
+          "end": 3.473,
+          "mora": 2.1
+        },
+        {
+          "w": "തീവണ്ടി",
+          "t": 3.473,
+          "end": 3.562,
+          "mora": 4.2
+        },
+        {
+          "w": "ഓടിയിരുന്ന",
+          "t": 3.562,
+          "end": 4.242,
+          "mora": 6.15
+        },
+        {
+          "w": "കാര്യം",
+          "t": 4.242,
+          "end": 4.553,
+          "mora": 3.75
+        },
+        {
+          "w": "നിങ്ങൾക്കറിയാമോ?",
+          "t": 4.553,
+          "end": 5.112,
+          "mora": 8.95
+        }
+      ]
+    },
+    {
+      "from": 5.743,
+      "to": 10.122,
+      "text": "ആരും അറിയാതെ മണ്ണടിഞ്ഞുപോയ കേരളത്തിലെ ആ റെയിൽപ്പാതയുടെ കഥയാണിത്!",
+      "src": "vo:S02",
+      "words": [
+        {
+          "w": "ആരും",
+          "t": 5.743,
+          "end": 6.263,
+          "mora": 3.35
+        },
+        {
+          "w": "അറിയാതെ",
+          "t": 6.263,
+          "end": 6.683,
+          "mora": 4.95
+        },
+        {
+          "w": "മണ്ണടിഞ്ഞുപോയ",
+          "t": 6.683,
+          "end": 7.683,
+          "mora": 7.55
+        },
+        {
+          "w": "കേരളത്തിലെ",
+          "t": 7.683,
+          "end": 8.383,
+          "mora": 6.2
+        },
+        {
+          "w": "ആ",
+          "t": 8.383,
+          "end": 8.473,
+          "mora": 1.8
+        },
+        {
+          "w": "റെയിൽപ്പാതയുടെ",
+          "t": 8.473,
+          "end": 9.393,
+          "mora": 7.75
+        },
+        {
+          "w": "കഥയാണിത്!",
+          "t": 9.393,
+          "end": 9.942,
+          "mora": 5.2
+        }
+      ]
+    },
+    {
+      "from": 10.703,
+      "to": 14.662,
+      "text": "1902-ലാണ് കണ്ണൻ ദേവൻ മലനിരകളിലെ തേയിലപ്പെട്ടികൾ",
+      "src": "vo:S03",
+      "words": [
+        {
+          "w": "1902-ലാണ്",
+          "t": 10.703,
+          "end": 12.172,
+          "mora": 16.0
+        },
+        {
+          "w": "കണ്ണൻ",
+          "t": 12.332,
+          "end": 12.492,
+          "mora": 2.9
+        },
+        {
+          "w": "ദേവൻ",
+          "t": 12.492,
+          "end": 13.082,
+          "mora": 3.4
+        },
+        {
+          "w": "മലനിരകളിലെ",
+          "t": 13.082,
+          "end": 13.762,
+          "mora": 7.0
+        },
+        {
+          "w": "തേയിലപ്പെട്ടികൾ",
+          "t": 13.762,
+          "end": 14.662,
+          "mora": 8.1
+        }
+      ]
+    },
+    {
+      "from": 14.662,
+      "to": 17.573,
+      "text": "ടോപ് സ്റ്റേഷനിൽ എത്തിക്കാൻ ബ്രിട്ടീഷുകാർ 35",
+      "src": "vo:S03",
+      "words": [
+        {
+          "w": "ടോപ്",
+          "t": 14.662,
+          "end": 14.752,
+          "mora": 2.2
+        },
+        {
+          "w": "സ്റ്റേഷനിൽ",
+          "t": 14.752,
+          "end": 15.252,
+          "mora": 5.1
+        },
+        {
+          "w": "എത്തിക്കാൻ",
+          "t": 15.252,
+          "end": 15.812,
+          "mora": 5.2
+        },
+        {
+          "w": "ബ്രിട്ടീഷുകാർ",
+          "t": 16.133,
+          "end": 16.832,
+          "mora": 6.95
+        },
+        {
+          "w": "35",
+          "t": 16.832,
+          "end": 17.573,
+          "mora": 9.0
+        }
+      ]
+    },
+    {
+      "from": 17.573,
+      "to": 20.282,
+      "text": "കിലോമീറ്റർ നീളമുള്ള കുണ്ടള വാലി റെയിൽവേ നിർമ്മിച്ചത്.",
+      "src": "vo:S03",
+      "words": [
+        {
+          "w": "കിലോമീറ്റർ",
+          "t": 17.573,
+          "end": 17.953,
+          "mora": 6.6
+        },
+        {
+          "w": "നീളമുള്ള",
+          "t": 17.953,
+          "end": 18.543,
+          "mora": 5.2
+        },
+        {
+          "w": "കുണ്ടള",
+          "t": 18.713,
+          "end": 19.113,
+          "mora": 3.35
+        },
+        {
+          "w": "വാലി",
+          "t": 19.113,
+          "end": 19.282,
+          "mora": 2.85
+        },
+        {
+          "w": "റെയിൽവേ",
+          "t": 19.282,
+          "end": 19.812,
+          "mora": 4.4
+        },
+        {
+          "w": "നിർമ്മിച്ചത്.",
+          "t": 19.812,
+          "end": 20.102,
+          "mora": 4.6
+        }
+      ]
+    },
+    {
+      "from": 20.812,
+      "to": 23.063,
+      "text": "തുടക്കത്തിൽ ഇതൊരു സാധാരണ ട്രെയിൻ ആയിരുന്നില്ല.",
+      "src": "vo:S04",
+      "words": [
+        {
+          "w": "തുടക്കത്തിൽ",
+          "t": 20.812,
+          "end": 21.152,
+          "mora": 5.25
+        },
+        {
+          "w": "ഇതൊരു",
+          "t": 21.152,
+          "end": 21.642,
+          "mora": 3.1
+        },
+        {
+          "w": "സാധാരണ",
+          "t": 21.642,
+          "end": 22.192,
+          "mora": 5.7
+        },
+        {
+          "w": "ട്രെയിൻ",
+          "t": 22.192,
+          "end": 22.282,
+          "mora": 2.9
+        },
+        {
+          "w": "ആയിരുന്നില്ല.",
+          "t": 22.282,
+          "end": 22.883,
+          "mora": 6.5
+        }
+      ]
+    },
+    {
+      "from": 23.303,
+      "to": 26.192,
+      "text": "ഒരൊറ്റ ഇരുമ്പ് പാളത്തിലൂടെ കാളകൾ വലിച്ചുകൊണ്ടുപോകുന്ന",
+      "src": "vo:S05",
+      "words": [
+        {
+          "w": "ഒരൊറ്റ",
+          "t": 23.303,
+          "end": 23.532,
+          "mora": 3.45
+        },
+        {
+          "w": "ഇരുമ്പ്",
+          "t": 23.672,
+          "end": 24.073,
+          "mora": 2.8
+        },
+        {
+          "w": "പാളത്തിലൂടെ",
+          "t": 24.073,
+          "end": 24.712,
+          "mora": 7.05
+        },
+        {
+          "w": "കാളകൾ",
+          "t": 24.712,
+          "end": 25.233,
+          "mora": 4.4
+        },
+        {
+          "w": "വലിച്ചുകൊണ്ടുപോകുന്ന",
+          "t": 25.233,
+          "end": 26.192,
+          "mora": 9.9
+        }
+      ]
+    },
+    {
+      "from": 26.192,
+      "to": 28.543,
+      "text": "ഇന്ത്യയിലെ ആദ്യത്തെ മോണോറെയിൽ ആയിരുന്നു അത്.",
+      "src": "vo:S05",
+      "words": [
+        {
+          "w": "ഇന്ത്യയിലെ",
+          "t": 26.192,
+          "end": 26.733,
+          "mora": 4.8
+        },
+        {
+          "w": "ആദ്യത്തെ",
+          "t": 26.733,
+          "end": 27.192,
+          "mora": 4.5
+        },
+        {
+          "w": "മോണോറെയിൽ",
+          "t": 27.192,
+          "end": 27.823,
+          "mora": 6.25
+        },
+        {
+          "w": "ആയിരുന്നു",
+          "t": 27.823,
+          "end": 28.273,
+          "mora": 5.15
+        },
+        {
+          "w": "അത്.",
+          "t": 28.273,
+          "end": 28.363,
+          "mora": 1.5
+        }
+      ]
+    },
+    {
+      "from": 28.803,
+      "to": 31.023,
+      "text": "ബാലൻസ് തെറ്റാതിരിക്കാൻ ഒരു ചെറിയ ചക്രം",
+      "src": "vo:S06",
+      "words": [
+        {
+          "w": "ബാലൻസ്",
+          "t": 28.803,
+          "end": 29.302,
+          "mora": 3.75
+        },
+        {
+          "w": "തെറ്റാതിരിക്കാൻ",
+          "t": 29.302,
+          "end": 30.032,
+          "mora": 7.95
+        },
+        {
+          "w": "ഒരു",
+          "t": 30.032,
+          "end": 30.262,
+          "mora": 2.1
+        },
+        {
+          "w": "ചെറിയ",
+          "t": 30.262,
+          "end": 30.663,
+          "mora": 3.0
+        },
+        {
+          "w": "ചക്രം",
+          "t": 30.663,
+          "end": 31.023,
+          "mora": 2.9
+        }
+      ]
+    },
+    {
+      "from": 31.023,
+      "to": 33.703,
+      "text": "ഇരുമ്പ് പാളത്തിലും ഒരു വലിയ ചക്രം മൺപാതയിലുമായി",
+      "src": "vo:S06",
+      "words": [
+        {
+          "w": "ഇരുമ്പ്",
+          "t": 31.023,
+          "end": 31.323,
+          "mora": 2.8
+        },
+        {
+          "w": "പാളത്തിലും",
+          "t": 31.323,
+          "end": 31.802,
+          "mora": 5.75
+        },
+        {
+          "w": "ഒരു",
+          "t": 31.993,
+          "end": 32.182,
+          "mora": 2.1
+        },
+        {
+          "w": "വലിയ",
+          "t": 32.182,
+          "end": 32.542,
+          "mora": 3.0
+        },
+        {
+          "w": "ചക്രം",
+          "t": 32.542,
+          "end": 32.682,
+          "mora": 2.9
+        },
+        {
+          "w": "മൺപാതയിലുമായി",
+          "t": 32.682,
+          "end": 33.703,
+          "mora": 9.25
+        }
+      ]
+    },
+    {
+      "from": 33.703,
+      "to": 36.273,
+      "text": "ഓടുന്ന വിചിത്രമായ യൂവിങ് സിസ്റ്റം ആയിരുന്നു ഇതിന്.",
+      "src": "vo:S06",
+      "words": [
+        {
+          "w": "ഓടുന്ന",
+          "t": 33.703,
+          "end": 34.112,
+          "mora": 4.15
+        },
+        {
+          "w": "വിചിത്രമായ",
+          "t": 34.112,
+          "end": 34.843,
+          "mora": 6.2
+        },
+        {
+          "w": "യൂവിങ്",
+          "t": 34.843,
+          "end": 34.943,
+          "mora": 3.2
+        },
+        {
+          "w": "സിസ്റ്റം",
+          "t": 34.943,
+          "end": 35.453,
+          "mora": 3.25
+        },
+        {
+          "w": "ആയിരുന്നു",
+          "t": 35.453,
+          "end": 35.953,
+          "mora": 5.15
+        },
+        {
+          "w": "ഇതിന്.",
+          "t": 35.953,
+          "end": 36.093,
+          "mora": 2.45
+        }
+      ]
+    },
+    {
+      "from": 36.512,
+      "to": 38.403,
+      "text": "അന്ന് പലരും ഈ വണ്ടി കണ്ട് ചിരിച്ചു.",
+      "src": "vo:S07",
+      "words": [
+        {
+          "w": "അന്ന്",
+          "t": 36.512,
+          "end": 36.812,
+          "mora": 1.8
+        },
+        {
+          "w": "പലരും",
+          "t": 36.812,
+          "end": 37.182,
+          "mora": 3.55
+        },
+        {
+          "w": "ഈ",
+          "t": 37.182,
+          "end": 37.492,
+          "mora": 1.8
+        },
+        {
+          "w": "വണ്ടി",
+          "t": 37.492,
+          "end": 37.763,
+          "mora": 2.35
+        },
+        {
+          "w": "കണ്ട്",
+          "t": 37.763,
+          "end": 37.862,
+          "mora": 1.7
+        },
+        {
+          "w": "ചിരിച്ചു.",
+          "t": 37.862,
+          "end": 38.223,
+          "mora": 3.35
+        }
+      ]
+    },
+    {
+      "from": 38.682,
+      "to": 41.343,
+      "text": "പിന്നീട് 1908-ൽ ഇത് ആവി എൻജിൻ",
+      "src": "vo:S08",
+      "words": [
+        {
+          "w": "പിന്നീട്",
+          "t": 38.682,
+          "end": 39.142,
+          "mora": 3.55
+        },
+        {
+          "w": "1908-ൽ",
+          "t": 39.142,
+          "end": 40.383,
+          "mora": 15.0
+        },
+        {
+          "w": "ഇത്",
+          "t": 40.562,
+          "end": 40.803,
+          "mora": 1.5
+        },
+        {
+          "w": "ആവി",
+          "t": 40.803,
+          "end": 41.093,
+          "mora": 2.8
+        },
+        {
+          "w": "എൻജിൻ",
+          "t": 41.093,
+          "end": 41.343,
+          "mora": 3.2
+        }
+      ]
+    },
+    {
+      "from": 41.343,
+      "to": 43.682,
+      "text": "ഓടുന്ന നാരോ ഗേജ് തീവണ്ടിയായി മാറി,",
+      "src": "vo:S08",
+      "words": [
+        {
+          "w": "ഓടുന്ന",
+          "t": 41.343,
+          "end": 41.843,
+          "mora": 4.15
+        },
+        {
+          "w": "നാരോ",
+          "t": 41.843,
+          "end": 42.282,
+          "mora": 3.7
+        },
+        {
+          "w": "ഗേജ്",
+          "t": 42.282,
+          "end": 42.502,
+          "mora": 2.2
+        },
+        {
+          "w": "തീവണ്ടിയായി",
+          "t": 42.502,
+          "end": 43.233,
+          "mora": 7.05
+        },
+        {
+          "w": "മാറി,",
+          "t": 43.233,
+          "end": 43.393,
+          "mora": 2.85
+        }
+      ]
+    },
+    {
+      "from": 43.682,
+      "to": 45.502,
+      "text": "മൂന്നാറിൽ നിന്ന് മാട്ടുപ്പെട്ടി വഴി ടോപ്",
+      "src": "vo:S08",
+      "words": [
+        {
+          "w": "മൂന്നാറിൽ",
+          "t": 43.682,
+          "end": 44.292,
+          "mora": 5.6
+        },
+        {
+          "w": "നിന്ന്",
+          "t": 44.292,
+          "end": 44.502,
+          "mora": 1.7
+        },
+        {
+          "w": "മാട്ടുപ്പെട്ടി",
+          "t": 44.502,
+          "end": 44.943,
+          "mora": 5.9
+        },
+        {
+          "w": "വഴി",
+          "t": 44.943,
+          "end": 45.403,
+          "mora": 2.0
+        },
+        {
+          "w": "ടോപ്",
+          "t": 45.403,
+          "end": 45.502,
+          "mora": 2.2
+        }
+      ]
+    },
+    {
+      "from": 45.502,
+      "to": 47.463,
+      "text": "സ്റ്റേഷനിലേക്ക് ചൂളം വിളിച്ചു പാഞ്ഞു.",
+      "src": "vo:S08",
+      "words": [
+        {
+          "w": "സ്റ്റേഷനിലേക്ക്",
+          "t": 45.502,
+          "end": 46.383,
+          "mora": 7.1
+        },
+        {
+          "w": "ചൂളം",
+          "t": 46.383,
+          "end": 46.483,
+          "mora": 3.4
+        },
+        {
+          "w": "വിളിച്ചു",
+          "t": 46.483,
+          "end": 46.992,
+          "mora": 3.35
+        },
+        {
+          "w": "പാഞ്ഞു.",
+          "t": 46.992,
+          "end": 47.283,
+          "mora": 3.2
+        }
+      ]
+    },
+    {
+      "from": 47.742,
+      "to": 50.282,
+      "text": "അവിടെനിന്ന് അഞ്ച് കിലോമീറ്റർ താഴെ തമിഴ്നാട്ടിലെ",
+      "src": "vo:S09",
+      "words": [
+        {
+          "w": "അവിടെനിന്ന്",
+          "t": 47.742,
+          "end": 48.333,
+          "mora": 4.8
+        },
+        {
+          "w": "അഞ്ച്",
+          "t": 48.333,
+          "end": 48.583,
+          "mora": 1.8
+        },
+        {
+          "w": "കിലോമീറ്റർ",
+          "t": 48.583,
+          "end": 49.172,
+          "mora": 6.6
+        },
+        {
+          "w": "താഴെ",
+          "t": 49.172,
+          "end": 49.583,
+          "mora": 2.85
+        },
+        {
+          "w": "തമിഴ്നാട്ടിലെ",
+          "t": 49.583,
+          "end": 50.282,
+          "mora": 6.55
+        }
+      ]
+    },
+    {
+      "from": 50.282,
+      "to": 53.663,
+      "text": "കൊട്ടകുടിയിലേക്ക് റോപ്‌വേ വഴിയാണ് തേയിലപ്പെട്ടികൾ ഇറക്കിയിരുന്നത്.",
+      "src": "vo:S09",
+      "words": [
+        {
+          "w": "കൊട്ടകുടിയിലേക്ക്",
+          "t": 50.282,
+          "end": 51.032,
+          "mora": 7.9
+        },
+        {
+          "w": "റോപ്‌വേ",
+          "t": 51.032,
+          "end": 51.282,
+          "mora": 4.05
+        },
+        {
+          "w": "വഴിയാണ്",
+          "t": 51.282,
+          "end": 51.913,
+          "mora": 4.2
+        },
+        {
+          "w": "തേയിലപ്പെട്ടികൾ",
+          "t": 51.913,
+          "end": 52.642,
+          "mora": 8.1
+        },
+        {
+          "w": "ഇറക്കിയിരുന്നത്.",
+          "t": 52.642,
+          "end": 53.483,
+          "mora": 7.15
+        }
+      ]
+    },
+    {
+      "from": 53.922,
+      "to": 57.903,
+      "text": "പക്ഷേ 1924-ലെ ആ ഭീകരമായ തൊണ്ണൂറ്റൊൻപതിലെ",
+      "src": "vo:S10",
+      "words": [
+        {
+          "w": "പക്ഷേ",
+          "t": 53.922,
+          "end": 54.312,
+          "mora": 3.2
+        },
+        {
+          "w": "1924-ലെ",
+          "t": 54.452,
+          "end": 56.083,
+          "mora": 17.0
+        },
+        {
+          "w": "ആ",
+          "t": 56.083,
+          "end": 56.383,
+          "mora": 1.8
+        },
+        {
+          "w": "ഭീകരമായ",
+          "t": 56.383,
+          "end": 57.112,
+          "mora": 6.7
+        },
+        {
+          "w": "തൊണ്ണൂറ്റൊൻപതിലെ",
+          "t": 57.112,
+          "end": 57.903,
+          "mora": 8.1
+        }
+      ]
+    },
+    {
+      "from": 57.903,
+      "to": 62.773,
+      "text": "വെള്ളപ്പൊക്കത്തിൽ മൂന്നാറിലെ മലയിടിഞ്ഞ് പാളങ്ങളും പാലങ്ങളും പൂർണ്ണമായി ഒലിച്ചുപോയി.",
+      "src": "vo:S10",
+      "words": [
+        {
+          "w": "വെള്ളപ്പൊക്കത്തിൽ",
+          "t": 57.903,
+          "end": 58.562,
+          "mora": 6.95
+        },
+        {
+          "w": "മൂന്നാറിലെ",
+          "t": 58.852,
+          "end": 59.462,
+          "mora": 6.05
+        },
+        {
+          "w": "മലയിടിഞ്ഞ്",
+          "t": 59.462,
+          "end": 60.103,
+          "mora": 4.7
+        },
+        {
+          "w": "പാളങ്ങളും",
+          "t": 60.262,
+          "end": 60.903,
+          "mora": 5.75
+        },
+        {
+          "w": "പാലങ്ങളും",
+          "t": 60.903,
+          "end": 61.492,
+          "mora": 5.75
+        },
+        {
+          "w": "പൂർണ്ണമായി",
+          "t": 61.492,
+          "end": 61.962,
+          "mora": 6.6
+        },
+        {
+          "w": "ഒലിച്ചുപോയി.",
+          "t": 61.962,
+          "end": 62.593,
+          "mora": 6.3
+        }
+      ]
+    },
+    {
+      "from": 63.112,
+      "to": 65.762,
+      "text": "പിന്നീട് ആ പാത ഒരിക്കലും പുനർനിർമ്മിച്ചില്ല.",
+      "src": "vo:S11",
+      "words": [
+        {
+          "w": "പിന്നീട്",
+          "t": 63.112,
+          "end": 63.562,
+          "mora": 3.55
+        },
+        {
+          "w": "ആ",
+          "t": 63.712,
+          "end": 63.922,
+          "mora": 1.8
+        },
+        {
+          "w": "പാത",
+          "t": 63.922,
+          "end": 64.332,
+          "mora": 2.85
+        },
+        {
+          "w": "ഒരിക്കലും",
+          "t": 64.332,
+          "end": 64.672,
+          "mora": 5.0
+        },
+        {
+          "w": "പുനർനിർമ്മിച്ചില്ല.",
+          "t": 64.672,
+          "end": 65.582,
+          "mora": 8.15
+        }
+      ]
+    },
+    {
+      "from": 66.103,
+      "to": 68.093,
+      "text": "ഇന്നും ടാറ്റാ ടീ ഓഫീസായി മാറിയ",
+      "src": "vo:S12",
+      "words": [
+        {
+          "w": "ഇന്നും",
+          "t": 66.103,
+          "end": 66.532,
+          "mora": 3.0
+        },
+        {
+          "w": "ടാറ്റാ",
+          "t": 66.532,
+          "end": 66.862,
+          "mora": 4.05
+        },
+        {
+          "w": "ടീ",
+          "t": 66.862,
+          "end": 67.052,
+          "mora": 1.85
+        },
+        {
+          "w": "ഓഫീസായി",
+          "t": 67.052,
+          "end": 67.493,
+          "mora": 6.5
+        },
+        {
+          "w": "മാറിയ",
+          "t": 67.493,
+          "end": 68.093,
+          "mora": 3.85
+        }
+      ]
+    },
+    {
+      "from": 68.093,
+      "to": 70.403,
+      "text": "പഴയ മൂന്നാർ സ്റ്റേഷനും റോഡ് പാലമായ",
+      "src": "vo:S12",
+      "words": [
+        {
+          "w": "പഴയ",
+          "t": 68.093,
+          "end": 68.293,
+          "mora": 3.0
+        },
+        {
+          "w": "മൂന്നാർ",
+          "t": 68.293,
+          "end": 68.873,
+          "mora": 4.6
+        },
+        {
+          "w": "സ്റ്റേഷനും",
+          "t": 68.873,
+          "end": 69.263,
+          "mora": 5.1
+        },
+        {
+          "w": "റോഡ്",
+          "t": 69.543,
+          "end": 69.892,
+          "mora": 2.2
+        },
+        {
+          "w": "പാലമായ",
+          "t": 69.892,
+          "end": 70.403,
+          "mora": 5.7
+        }
+      ]
+    },
+    {
+      "from": 70.403,
+      "to": 73.333,
+      "text": "അലുമിനിയം ബ്രിഡ്ജും ടോപ് സ്റ്റേഷനിലെ അവശിഷ്ടങ്ങളും",
+      "src": "vo:S12",
+      "words": [
+        {
+          "w": "അലുമിനിയം",
+          "t": 70.403,
+          "end": 71.073,
+          "mora": 5.65
+        },
+        {
+          "w": "ബ്രിഡ്ജും",
+          "t": 71.073,
+          "end": 71.272,
+          "mora": 3.25
+        },
+        {
+          "w": "ടോപ്",
+          "t": 71.612,
+          "end": 71.832,
+          "mora": 2.2
+        },
+        {
+          "w": "സ്റ്റേഷനിലെ",
+          "t": 71.832,
+          "end": 72.362,
+          "mora": 5.55
+        },
+        {
+          "w": "അവശിഷ്ടങ്ങളും",
+          "t": 72.362,
+          "end": 73.093,
+          "mora": 7.35
+        }
+      ]
+    },
+    {
+      "from": 73.333,
+      "to": 75.432,
+      "text": "ആ മറഞ്ഞുപോയ തീവണ്ടിയുടെ കഥ പറയുന്നു.",
+      "src": "vo:S12",
+      "words": [
+        {
+          "w": "ആ",
+          "t": 73.333,
+          "end": 73.552,
+          "mora": 1.8
+        },
+        {
+          "w": "മറഞ്ഞുപോയ",
+          "t": 73.552,
+          "end": 74.192,
+          "mora": 6.2
+        },
+        {
+          "w": "തീവണ്ടിയുടെ",
+          "t": 74.192,
+          "end": 74.782,
+          "mora": 6.2
+        },
+        {
+          "w": "കഥ",
+          "t": 74.782,
+          "end": 74.933,
+          "mora": 2.0
+        },
+        {
+          "w": "പറയുന്നു.",
+          "t": 74.933,
+          "end": 75.252,
+          "mora": 4.35
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "hook_title",
+      "text": "മൂന്നാറിലെ മറഞ്ഞുപോയ തീവണ്ടി?",
+      "from": 0.0,
+      "to": 5.15,
+      "role": "hook",
+      "px": 88,
+      "box": [
+        84,
+        270,
+        880,
+        190
+      ]
+    },
+    {
+      "id": "term_kundala",
+      "text": "കുണ്ടള വാലി റെയിൽവേ | 1902",
+      "from": 18.713,
+      "to": 22.813,
+      "role": "term",
+      "px": 52,
+      "box": [
+        84,
+        280,
+        860,
+        110
+      ]
+    },
+    {
+      "id": "term_ewing",
+      "text": "യൂവിങ് സിസ്റ്റം | 1902",
+      "from": 34.843,
+      "to": 38.3,
+      "role": "term",
+      "px": 52,
+      "box": [
+        84,
+        280,
+        860,
+        110
+      ]
+    },
+    {
+      "id": "term_narrow_gauge",
+      "text": "1908 | നാരോ ഗേജ് തീവണ്ടി",
+      "from": 41.843,
+      "to": 46.643,
+      "role": "term",
+      "px": 52,
+      "box": [
+        84,
+        280,
+        860,
+        110
+      ]
+    },
+    {
+      "id": "term_flood",
+      "text": "1924 | തൊണ്ണൂറ്റൊൻപതിലെ വെള്ളപ്പൊക്കം",
+      "from": 57.903,
+      "to": 62.403,
+      "role": "term",
+      "px": 50,
+      "box": [
+        84,
+        280,
+        880,
+        120
+      ]
+    }
+  ],
+  "terms": [
+    "കുണ്ടള വാലി റെയിൽവേ",
+    "യൂവിങ് സിസ്റ്റം",
+    "നാരോ ഗേജ്",
+    "വെള്ളപ്പൊക്കത്തിൽ"
+  ]
+}
