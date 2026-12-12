@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "Munnar Kundala Valley Railway (1902-1924)",
+    "total_dur": 75.651,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "keyframe_size": [768, 1344],
+    "ltx_size": [448, 768],
+    "style_suffix": "authentic 35mm historical documentary photography, overcast mist across Western Ghats Munnar tea mountains, muted deep olive tea leaves and wet red-brown soil, Kodak Vision3 250D natural film grain, subtle atmospheric haze, f/2.8 lens, photorealistic lighting, no text, no letters, no watermark",
+    "negative_prompt": "cartoon, anime, 3d render, plastic skin, stick figure, comic speech bubble, oversaturated neon green, bright blue cloudless sky, modern cars, modern asphalt, text, watermark, distorted hands, extra limbs, low quality, blurry"
+  },
+  "shots": [
+    {
+      "id": "S01_hook_valley",
+      "scene_id": "hook_tea_valley",
+      "preview_slot": "01_S01_hook",
+      "preview_label": "S01 0.0s Munnar Tea Valley Rail",
+      "start": 0.0,
+      "end": 5.42,
+      "seed": 1901,
+      "prompt": "High cinematic aerial establishing view over mist-shrouded terraced emerald-olive tea plantations on steep Munnar Western Ghats slopes at dawn, a weathered narrow rusted iron railway track winding silently along a stone retaining wall beside tall silver oak shade trees, cool low stratus clouds drifting across distant dark mountain ridges",
+      "motion_prompt": "Smooth slow aerial drone swoop descending toward the misty tea plantation railway track, fine morning mist drifting across dark olive tea bushes, leaves trembling gently in mountain wind, moody documentary cinematography",
+      "parallax_move": {"zoom": [1.0, 1.12], "pan_x": [-0.02, 0.02], "pan_y": [-0.015, 0.015]}
+    },
+    {
+      "id": "S02_buried_rails",
+      "scene_id": "buried_rails",
+      "preview_slot": "02_S02_buried",
+      "preview_label": "S02 5.4s Buried 1902 Rail",
+      "start": 5.42,
+      "end": 10.32,
+      "seed": 1902,
+      "prompt": "Dramatic low-angle macro documentary shot of an abandoned rusted 1902 iron railway rail half-buried in wet red-brown mud, thick dark green moss, and fallen wet tea leaves beneath dense overhanging tea shrubs in cold highland fog, wet pebbles glistening",
+      "motion_prompt": "Slow low-angle camera push forward skimming inches above the mossy buried iron rail, swirling mountain fog drifting across wet mud and glistening tea foliage, raindrops dripping from branches",
+      "parallax_move": {"zoom": [1.0, 1.14], "pan_x": [0.01, -0.01], "pan_y": [0.01, -0.01]}
+    },
+    {
+      "id": "S03a_survey_1902",
+      "scene_id": "construction_1902",
+      "preview_slot": "03_S03_surveyor",
+      "preview_label": "S03 10.3s 1902 British Survey",
+      "start": 10.32,
+      "end": 15.38,
+      "seed": 1903,
+      "prompt": "Authentic 1902 colonial historical documentary scene in misty Munnar hills, two British railway civil engineers in weathered khaki drill jackets, leather boots, and pith helmets standing beside a brass theodolite tripod surveying a steep mountainside, South Indian workers in white and earth-toned cotton mundu and headcloths carrying timber railway sleepers in background, rolled parchment map on wooden crate",
+      "motion_prompt": "Subtle handheld documentary medium shot, engineer adjusting the brass theodolite while pointing across misty mountain valley, workers walking steadily up the embankment carrying sleepers, overcast highland fog drifting behind",
+      "parallax_move": {"zoom": [1.0, 1.09], "pan_x": [-0.025, 0.02], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S03b_tracklaying",
+      "scene_id": "construction_1902",
+      "start": 15.38,
+      "end": 20.45,
+      "seed": 1904,
+      "prompt": "1902 Munnar Kannan Devan hill railway construction site in misty drizzle, South Indian estate labourers wearing cotton mundu and thorthu headcloths hammering iron spikes into aged timber sleepers on crushed granite ballast along a carved mountainside shelf overlooking hazy tea valleys",
+      "motion_prompt": "Documentary tracking shot sliding past railway labourers driving spikes into weathered timber sleepers, subtle mist drifting over stone retaining wall, natural film motion",
+      "parallax_move": {"zoom": [1.02, 1.10], "pan_x": [0.02, -0.02], "pan_y": [0.005, -0.005]}
+    },
+    {
+      "id": "S04_monorail_reveal",
+      "scene_id": "monorail_reveal",
+      "start": 20.45,
+      "end": 23.09,
+      "seed": 1905,
+      "prompt": "Dramatic low-angle perspective looking down a solitary dark rusted steel Vignoles monorail mounted on low wooden sleepers beside a churned wet red-brown mud cart path winding around a foggy tea-covered mountain bend, atmospheric 1902 India documentary photograph",
+      "motion_prompt": "Low camera tilting steadily up along the single steel monorail stretching into dense valley mist, atmospheric dust and fog rolling slowly across the wet track",
+      "parallax_move": {"zoom": [1.0, 1.13], "pan_x": [0.0, 0.0], "pan_y": [0.025, -0.02]}
+    },
+    {
+      "id": "S05_bullock_monorail",
+      "scene_id": "bullock_monorail",
+      "preview_slot": "04_S05_bullocks",
+      "preview_label": "S05 23.1s Bullock Ewing Monorail",
+      "start": 23.09,
+      "end": 28.58,
+      "seed": 1906,
+      "prompt": "Historical 1902 photograph of India's first Ewing monorail in Munnar, a pair of muscular white South Indian humpback bullocks in wooden yoke with brass bells walking along a wet red-brown mud track pulling a heavy timber open carriage balancing on one single steel rail, stacked with weathered plywood tea chests, South Indian handler in cotton dhoti walking beside the oxen, misty tea hills behind",
+      "motion_prompt": "Smooth parallel dolly tracking shot alongside the two yoked bullocks walking steadily forward pulling the loaded timber monorail wagon through foggy tea slopes, gentle sway of wagon and legs striding",
+      "parallax_move": {"zoom": [1.0, 1.08], "pan_x": [0.03, -0.03], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S06a_ewing_wheels",
+      "scene_id": "ewing_wheel_closeup",
+      "preview_slot": "05_S06_ewing_wheels",
+      "preview_label": "S06 28.6s Ewing Wheel Split",
+      "start": 28.58,
+      "end": 32.45,
+      "seed": 1907,
+      "prompt": "Close-up mechanical engineering documentary shot of the asymmetric 1902 Ewing monorail undercarriage in motion, a small double-flanged dark steel wheel gripping the narrow single Vignoles iron rail on one side while a huge tall spoked wooden-and-iron balance wheel rolls heavily across the wet red-brown mud path on the other side, mud splatters, iron bolts, moody overcast light",
+      "motion_prompt": "Close-up low tracking shot matching the rotation of the small steel rail wheel and the giant spoked balance wheel rolling slowly over wet earth and iron rail, flecks of mud turning",
+      "parallax_move": {"zoom": [1.0, 1.11], "pan_x": [-0.02, 0.02], "pan_y": [0.01, -0.01]}
+    },
+    {
+      "id": "S06b_ewing_balance",
+      "scene_id": "ewing_wheel_closeup",
+      "start": 32.45,
+      "end": 36.30,
+      "seed": 1908,
+      "prompt": "Rear three-quarter angle of the 1902 Ewing bullock monorail carriage loaded with dark timber tea crates rounding a misty mountain curve, showing the unusual single-rail balance wheel riding along the outer dirt shoulder above terraced tea slopes",
+      "motion_prompt": "Smooth camera tracking behind the Ewing monorail wagon gliding along the curved single iron rail, gentle suspension sway on wet mountain trail",
+      "parallax_move": {"zoom": [1.01, 1.09], "pan_x": [0.015, -0.015], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S07_villagers_laugh",
+      "scene_id": "bystanders_laugh",
+      "preview_slot": "06_S07_laughing",
+      "preview_label": "S07 36.3s 1902 Villagers Watching",
+      "start": 36.30,
+      "end": 38.45,
+      "seed": 1909,
+      "prompt": "Candid 1902 documentary medium shot of three Malayali villagers and tea estate workers in authentic Kerala cotton mundu, crisp linen shirts, and folded shoulder cloths standing beside a stone garden wall on a misty Munnar road, warmly smiling, chuckling, and pointing toward the strange one-rail bullock train passing out of frame, natural human faces and weathered skin texture",
+      "motion_prompt": "Natural handheld documentary medium shot, villagers smiling warmly and gesturing subtly toward the passing monorail as mountain mist drifts softly behind them",
+      "parallax_move": {"zoom": [1.0, 1.08], "pan_x": [-0.01, 0.01], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S08a_steam_loco",
+      "scene_id": "steam_1908",
+      "preview_slot": "07_S08_steam_loco",
+      "preview_label": "S08 38.5s 1908 Steam Locomotive",
+      "start": 38.45,
+      "end": 43.00,
+      "seed": 1910,
+      "prompt": "Dramatic hero low three-quarter shot of an authentic 1908 narrow-gauge 0-4-2T colonial British steam locomotive in soot-stained dark green and black iron with weathered brass boiler dome emerging from thick misty Munnar pine and tea forest, heavy dark coal smoke and dense white steam billowing from funnel across two-foot gauge iron rails",
+      "motion_prompt": "Hero tracking shot beside the heavy 1908 narrow-gauge steam locomotive roaring forward along wet iron rails, thick white steam erupting from cylinders and dark coal smoke billowing upward into misty trees",
+      "parallax_move": {"zoom": [1.0, 1.12], "pan_x": [-0.03, 0.02], "pan_y": [0.01, -0.01]}
+    },
+    {
+      "id": "S08b_mattupetty_pass",
+      "scene_id": "steam_1908",
+      "start": 43.00,
+      "end": 47.51,
+      "seed": 1911,
+      "prompt": "1908 Kundala Valley narrow-gauge steam train pulling weathered wooden freight wagons loaded with tea crates across a misty stone embankment beside calm Mattupetty highland waters and terraced olive tea ridges under soft golden-grey overcast dawn break",
+      "motion_prompt": "Sweeping side tracking shot following the steam train steaming steadily along the misty valley embankment, smoke trailing backwards across calm dark lake reflection",
+      "parallax_move": {"zoom": [1.0, 1.08], "pan_x": [0.025, -0.025], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S09_ropeway_kottakudi",
+      "scene_id": "ropeway_kottakudi",
+      "start": 47.51,
+      "end": 53.70,
+      "seed": 1912,
+      "prompt": "Dizzying dramatic cliff-edge view from misty Top Station mountain precipice peering straight down a five-kilometer steep forested escarpment toward hazy Kottakudi plains in Tamil Nadu far below, weathered steel aerial ropeway pylons and taut iron cables suspending hanging wooden tea chests over low drifting clouds",
+      "motion_prompt": "Dramatic vertigo tilt-down camera peering over the Top Station cliff edge as suspended wooden tea crates glide downward along taut steel ropeway cables into deep misty gorge clouds",
+      "parallax_move": {"zoom": [1.0, 1.13], "pan_x": [0.0, 0.0], "pan_y": [-0.03, 0.025]}
+    },
+    {
+      "id": "S10a_flood_1924",
+      "scene_id": "flood_1924",
+      "preview_slot": "08_S10_flood_1924",
+      "preview_label": "S10 53.7s 1924 Great Monsoon Flood",
+      "start": 53.70,
+      "end": 58.30,
+      "seed": 1913,
+      "prompt": "Dark terrifying 1924 Great Munnar Monsoon Flood documentary reconstruction, torrential diagonal rain pouring under black slate-grey storm clouds, a violent roaring wall of muddy brown landslide floodwater and uprooted trees slamming furiously against an aged timber-and-steel railway trestle bridge spanning a flooded gorge",
+      "motion_prompt": "Urgent shaking documentary camera amidst heavy torrential rain, raging muddy brown floodwater surging and crashing violently against the trembling timber railway bridge pilings",
+      "parallax_move": {"zoom": [1.0, 1.12], "pan_x": [-0.015, 0.015], "pan_y": [0.01, -0.01]}
+    },
+    {
+      "id": "S10b_bridge_collapse",
+      "scene_id": "flood_1924",
+      "start": 58.30,
+      "end": 62.85,
+      "seed": 1914,
+      "prompt": "Catastrophic 1924 monsoon landslide tearing away the steep red-mud hillside and snapping warped iron railway tracks and shattered timber trestle beams plunging into dark churning foaming brown river rapids during heavy storm downpour",
+      "motion_prompt": "Dramatic storm shot of collapsing timber bridge timbers, snapping steel rails, and splashing muddy flood spray churning violently in pouring monsoon rain",
+      "parallax_move": {"zoom": [1.02, 1.14], "pan_x": [0.015, -0.015], "pan_y": [-0.01, 0.02]}
+    },
+    {
+      "id": "S11_never_rebuilt",
+      "scene_id": "never_rebuilt",
+      "start": 62.85,
+      "end": 65.84,
+      "seed": 1915,
+      "prompt": "Quiet mournful aftermath in pale silver-grey fog, broken twisted iron railway tracks dangling silently off the crumbling stone abutment edge over an empty deep rocky river chasm where the bridge once stood, damp weeds and silence",
+      "motion_prompt": "Slow solemn camera pull-back from the twisted broken iron rails hanging over the silent fog-filled gorge, gentle mist rising from river below",
+      "parallax_move": {"zoom": [1.11, 1.0], "pan_x": [0.0, 0.0], "pan_y": [0.01, -0.01]}
+    },
+    {
+      "id": "S12a_living_remnants",
+      "scene_id": "living_remnants",
+      "start": 65.84,
+      "end": 70.75,
+      "seed": 1916,
+      "prompt": "Present-day morning in Munnar town, warm break-through sunlight illuminating a weathered colonial granite and terracotta-roofed heritage railway station office building beside a historic riveted steel and silver-painted narrow bridge crossing a misty hill stream, lush green trees around",
+      "motion_prompt": "Smooth slow aerial documentary glide passing the weathered stone colonial station building toward the historic riveted bridge in soft golden morning mist",
+      "parallax_move": {"zoom": [1.0, 1.09], "pan_x": [-0.025, 0.025], "pan_y": [0.0, 0.0]}
+    },
+    {
+      "id": "S12b_topstation_ruins",
+      "scene_id": "living_remnants",
+      "start": 70.75,
+      "end": 75.651,
+      "seed": 1917,
+      "prompt": "Quiet poetic golden-hour documentary finale at Top Station Munnar ruins, moss-covered colonial stone foundation walls and rusted steel ropeway wheel remains perched high above a sweeping sea of soft white valley clouds glowing softly in warm late afternoon sun",
+      "motion_prompt": "Gentle slow upward crane pull-back revealing the mossy stone Top Station railway ruins overlooking a vast sea of sunlit mountain clouds",
+      "parallax_move": {"zoom": [1.08, 1.0], "pan_x": [0.0, 0.0], "pan_y": [0.02, -0.02]}
+    }
+  ]
+}
