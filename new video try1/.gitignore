@@ -1,0 +1,8 @@
+node_modules/
+out/
+public/audio/voice.wav
+public/audio/mix.wav
+public/audio/_lines_fish/
+*.pyc
+__pycache__/
+.DS_Store

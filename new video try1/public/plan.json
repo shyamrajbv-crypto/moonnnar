@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 2,
+  "title": "The Forgotten Munnar Railway Mystery",
+  "description": "In 1902, British engineers built a bizarre ox-pulled monorail and steam train through Munnar's tea hills before the 1924 flood washed it away.",
+  "hashtags": ["#shorts", "#munnar", "#keralahistory", "#animation"],
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 2270,
+  "voice": {
+    "provider": "fish-audio",
+    "model": "s2-pro",
+    "referenceId": "b0204e37cbc94a16954c78697b844af2"
+  },
+  "lightingChanges": 4,
+  "planned": [482, 1088, 1885, 2082],
+  "xfade": [],
+  "flash": [165, 169],
+  "shots": [
+    {
+      "id": 1,
+      "a": 0,
+      "b": 165,
+      "light": "day",
+      "camStart": [0.15, 1.52, 2.45],
+      "camEnd": [-1.1, 1.15, 3.65],
+      "lookAtStart": [0.0, 1.46, 0.0],
+      "lookAtEnd": [0.85, 0.72, -1.5],
+      "lookAt": [0.4, 1.1, -0.8],
+      "fov": 40,
+      "landFrames": [151, 165],
+      "punchWords": ["തീവണ്ടി", "നിങ്ങൾക്കറിയാമോ?"]
+    },
+    {
+      "id": 2,
+      "a": 165,
+      "b": 310,
+      "light": "golden",
+      "camStart": [-1.35, 1.28, -145.6],
+      "camEnd": [1.15, 1.48, -146.5],
+      "lookAtStart": [0.0, 1.18, -150.2],
+      "lookAtEnd": [0.2, 1.15, -150.4],
+      "lookAt": [0.1, 1.16, -150.3],
+      "fov": 41,
+      "landFrames": [296, 310],
+      "punchWords": ["കഥയാണിത്!"]
+    },
+    {
+      "id": 3,
+      "a": 310,
+      "b": 615,
+      "light": "interior",
+      "camStart": [0.55, 1.55, -296.2],
+      "camEnd": [-0.25, 2.05, -292.8],
+      "lookAtStart": [0.0, 1.15, -300.0],
+      "lookAtEnd": [0.0, 1.32, -300.2],
+      "lookAt": [0.0, 1.25, -300.1],
+      "fov": 44,
+      "landFrames": [600, 615],
+      "punchWords": ["1902-ലാണ്", "35", "നിർമ്മിച്ചത്."]
+    },
+    {
+      "id": 4,
+      "a": 615,
+      "b": 858,
+      "light": "day",
+      "camStart": [-1.1, 1.55, -596.6],
+      "camEnd": [2.2, 1.85, -593.6],
+      "lookAtStart": [-1.5, 1.38, -600.0],
+      "lookAtEnd": [1.1, 1.15, -600.4],
+      "lookAt": [0.2, 1.25, -600.2],
+      "fov": 42,
+      "landFrames": [844, 858],
+      "punchWords": ["മോണോറെയിൽ", "അത്!"]
+    },
+    {
+      "id": 5,
+      "a": 858,
+      "b": 1153,
+      "light": "day",
+      "camStart": [-0.8, 0.85, -746.2],
+      "camEnd": [1.4, 1.25, -745.2],
+      "lookAtStart": [-0.2, 0.48, -750.0],
+      "lookAtEnd": [0.3, 0.85, -750.2],
+      "lookAt": [0.1, 0.72, -750.1],
+      "fov": 43,
+      "landFrames": [1139, 1153],
+      "punchWords": ["സിസ്റ്റം'", "ചിരിച്ചു."]
+    },
+    {
+      "id": 6,
+      "a": 1153,
+      "b": 1425,
+      "light": "golden",
+      "camStart": [-2.4, 1.38, -1042.6],
+      "camEnd": [1.5, 1.85, -1041.8],
+      "lookAtStart": [0.2, 1.42, -1050.2],
+      "lookAtEnd": [0.6, 1.55, -1050.0],
+      "lookAt": [0.4, 1.48, -1050.1],
+      "fov": 45,
+      "landFrames": [1411, 1425],
+      "punchWords": ["1908-ൽ", "പാഞ്ഞു."]
+    },
+    {
+      "id": 7,
+      "a": 1425,
+      "b": 1612,
+      "light": "day",
+      "camStart": [-2.2, 2.35, -1192.6],
+      "camEnd": [1.6, 3.25, -1191.5],
+      "lookAtStart": [0.2, 1.85, -1200.4],
+      "lookAtEnd": [0.4, 0.95, -1202.0],
+      "lookAt": [0.3, 1.4, -1201.0],
+      "fov": 46,
+      "landFrames": [1598, 1612],
+      "punchWords": ["റോപ്പ്‌വേ", "ഇറക്കിയിരുന്നത്!"]
+    },
+    {
+      "id": 8,
+      "a": 1612,
+      "b": 1761,
+      "light": "night",
+      "camStart": [-0.9, 1.55, -1346.6],
+      "camEnd": [1.35, 2.35, -1341.8],
+      "lookAtStart": [-1.15, 1.38, -1350.0],
+      "lookAtEnd": [0.1, 1.15, -1350.6],
+      "lookAt": [-0.4, 1.25, -1350.3],
+      "fov": 44,
+      "landFrames": [1747, 1761],
+      "punchWords": ["1924-ലെ", "ഒലിച്ചുപോയി."]
+    },
+    {
+      "id": 9,
+      "a": 1761,
+      "b": 1977,
+      "light": "golden",
+      "camStart": [-0.85, 1.15, -1495.5],
+      "camEnd": [0.55, 1.48, -1494.6],
+      "lookAtStart": [0.1, 1.05, -1500.4],
+      "lookAtEnd": [-0.1, 1.1, -1500.3],
+      "lookAt": [0.0, 1.08, -1500.3],
+      "fov": 43,
+      "landFrames": [1963, 1977],
+      "punchWords": ["പുനർനിർമ്മിച്ചില്ല—", "സ്റ്റേഷനും,"]
+    },
+    {
+      "id": 10,
+      "a": 1977,
+      "b": 2270,
+      "light": "golden",
+      "camStart": [-2.1, 2.05, -1791.8],
+      "camEnd": [0.65, 1.85, -1791.2],
+      "lookAtStart": [0.2, 1.35, -1800.4],
+      "lookAtEnd": [0.1, 1.32, -1800.3],
+      "lookAt": [0.15, 1.33, -1800.35],
+      "fov": 44,
+      "landFrames": [2254, 2270],
+      "punchWords": ["ബ്രിഡ്ജും,", "പറയുന്നു!"]
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "firstFaceSec": 0.0,
+      "pos": [0.0, 0.0, 0.0],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 0,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "curious wave opener"
+        },
+        {
+          "frame": 40,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "admiring tea hills"
+        },
+        {
+          "frame": 95,
+          "expr": "nervous",
+          "mode": "lean",
+          "note": "pointing at buried rusted rail"
+        }
+      ],
+      "blinkFrames": [92, 163]
+    },
+    {
+      "id": "hero_z1",
+      "firstFaceSec": 5.5,
+      "pos": [-0.75, 0.0, -150.0],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 165,
+          "expr": "meme_shock",
+          "mode": "lean",
+          "note": "flash cutaway rail discovery"
+        },
+        {
+          "frame": 230,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "pointing at KVR plaque"
+        }
+      ],
+      "blinkFrames": [231, 309]
+    },
+    {
+      "id": "hero_z2",
+      "firstFaceSec": 10.3,
+      "pos": [-1.05, 0.0, -299.25],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 310,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "observing 1902 survey table"
+        },
+        {
+          "frame": 444,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "approval reaction"
+        }
+      ],
+      "blinkFrames": [367, 479]
+    },
+    {
+      "id": "surv_1",
+      "firstFaceSec": 10.3,
+      "pos": [-1.25, 0.0, -299.95],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 310,
+          "expr": "stern",
+          "mode": "stand",
+          "note": "pointing at blueprint"
+        }
+      ],
+      "blinkFrames": [367]
+    },
+    {
+      "id": "surv_2",
+      "firstFaceSec": 10.3,
+      "pos": [-0.55, 0.0, -300.85],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 310,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "holding clipboard"
+        }
+      ],
+      "blinkFrames": [367]
+    },
+    {
+      "id": "tea_mgr",
+      "firstFaceSec": 10.3,
+      "pos": [0.45, 0.0, -300.85],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 310,
+          "expr": "smug",
+          "mode": "stand",
+          "note": "tea estate manager"
+        }
+      ],
+      "blinkFrames": [367]
+    },
+    {
+      "id": "off_chief",
+      "firstFaceSec": 10.3,
+      "pos": [1.15, 0.0, -299.95],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 310,
+          "expr": "stern",
+          "mode": "stand",
+          "note": "chief officer inspecting map"
+        },
+        {
+          "frame": 438,
+          "expr": "smug",
+          "mode": "lean",
+          "note": "slamming APPROVED stamp"
+        }
+      ],
+      "blinkFrames": [367, 479]
+    },
+    {
+      "id": "hero_z3",
+      "firstFaceSec": 16.0,
+      "pos": [-0.95, 0.0, -450.2],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 482,
+          "expr": "grin",
+          "mode": "stroll",
+          "note": "walking ridge track"
+        }
+      ],
+      "blinkFrames": [558]
+    },
+    {
+      "id": "worker_z3",
+      "firstFaceSec": 16.0,
+      "pos": [1.25, 0.0, -450.4],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 482,
+          "expr": "stern",
+          "mode": "stand",
+          "note": "hammering rail spikes"
+        }
+      ],
+      "blinkFrames": [558]
+    },
+    {
+      "id": "hero_z4",
+      "firstFaceSec": 20.5,
+      "pos": [-1.6, 0.0, -600.0],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 615,
+          "expr": "stern",
+          "mode": "stand",
+          "note": "rejecting 2-rail standard train"
+        },
+        {
+          "frame": 693,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "pointing at ox monorail"
+        }
+      ],
+      "blinkFrames": [615, 693]
+    },
+    {
+      "id": "driver_z4",
+      "firstFaceSec": 23.1,
+      "pos": [2.35, 0.0, -600.7],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 693,
+          "expr": "smile",
+          "mode": "stroll",
+          "note": "guiding monorail bullocks"
+        }
+      ],
+      "blinkFrames": [858]
+    },
+    {
+      "id": "hero_z5",
+      "firstFaceSec": 28.6,
+      "pos": [-1.85, 0.0, -750.7],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 858,
+          "expr": "shock",
+          "mode": "crouch",
+          "note": "inspecting Ewing balance wheel"
+        },
+        {
+          "frame": 960,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "pointing at giant balance wheel"
+        }
+      ],
+      "blinkFrames": [957]
+    },
+    {
+      "id": "town_1",
+      "firstFaceSec": 36.2,
+      "pos": [-1.2, 0.0, -900.0],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1088,
+          "expr": "laugh_tears",
+          "mode": "stand",
+          "note": "townsfolk laughing"
+        }
+      ],
+      "blinkFrames": [1089]
+    },
+    {
+      "id": "town_2",
+      "firstFaceSec": 36.2,
+      "pos": [-0.4, 0.0, -900.0],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1088,
+          "expr": "laugh",
+          "mode": "lean",
+          "note": "pointing and laughing"
+        }
+      ],
+      "blinkFrames": [1089]
+    },
+    {
+      "id": "town_3",
+      "firstFaceSec": 36.2,
+      "pos": [0.4, 0.0, -900.0],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1088,
+          "expr": "laugh_tears",
+          "mode": "stand",
+          "note": "laughing at monorail"
+        }
+      ],
+      "blinkFrames": [1089]
+    },
+    {
+      "id": "town_4",
+      "firstFaceSec": 36.2,
+      "pos": [1.2, 0.0, -900.0],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1088,
+          "expr": "laugh",
+          "mode": "stand",
+          "note": "roadside laugh"
+        }
+      ],
+      "blinkFrames": [1089]
+    },
+    {
+      "id": "hero_z7",
+      "firstFaceSec": 38.4,
+      "pos": [2.05, 0.0, -1048.8],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1153,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "cheering 1908 steam train"
+        },
+        {
+          "frame": 1336,
+          "expr": "meme_grin",
+          "mode": "stand",
+          "note": "3-phase leap on station platform"
+        }
+      ],
+      "blinkFrames": [1214, 1306]
+    },
+    {
+      "id": "driver_z7",
+      "firstFaceSec": 38.4,
+      "pos": [-2.35, 0.0, -1050.8],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1153,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "locomotive engineer cheering"
+        }
+      ],
+      "blinkFrames": [1214]
+    },
+    {
+      "id": "hero_z8",
+      "firstFaceSec": 47.5,
+      "pos": [-1.35, 0.0, -1199.4],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1425,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "pointing down Kottagudi ropeway"
+        }
+      ],
+      "blinkFrames": [1425, 1612]
+    },
+    {
+      "id": "worker_z8",
+      "firstFaceSec": 47.5,
+      "pos": [1.35, 0.0, -1199.4],
+      "radius": 0.3,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1425,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "ropeway tally clipboard"
+        }
+      ],
+      "blinkFrames": [1425]
+    },
+    {
+      "id": "hero_z9",
+      "firstFaceSec": 53.7,
+      "pos": [-1.25, 0.0, -1349.2],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1612,
+          "expr": "meme_shock",
+          "mode": "lean",
+          "note": "1924 flood landslide shock"
+        }
+      ],
+      "blinkFrames": [1631, 1761]
+    },
+    {
+      "id": "hero_z10",
+      "firstFaceSec": 58.7,
+      "pos": [-0.95, 0.0, -1500.2],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1761,
+          "expr": "tired",
+          "mode": "stand",
+          "note": "solemn abandoned tracks"
+        }
+      ],
+      "blinkFrames": [1886]
+    },
+    {
+      "id": "hero_z11",
+      "firstFaceSec": 62.8,
+      "pos": [-1.15, 0.0, -1649.3],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1885,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "pointing to Tata Tea Office"
+        }
+      ],
+      "blinkFrames": [1977]
+    },
+    {
+      "id": "hero_z12",
+      "firstFaceSec": 65.9,
+      "pos": [-1.55, 0.0, -1799.2],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 1977,
+          "expr": "smile",
+          "mode": "stand",
+          "note": "admiring Aluminium Bridge"
+        }
+      ],
+      "blinkFrames": [2082]
+    },
+    {
+      "id": "hero_z13",
+      "firstFaceSec": 69.4,
+      "pos": [-0.75, 0.0, -1949.6],
+      "radius": 0.32,
+      "height": 2.15,
+      "grounded": true,
+      "poseTransitions": [
+        {
+          "frame": 2082,
+          "expr": "relief",
+          "mode": "stand",
+          "note": "Top Station ruins sunset"
+        },
+        {
+          "frame": 2195,
+          "expr": "grin",
+          "mode": "stand",
+          "note": "finale farewell wave"
+        }
+      ],
+      "blinkFrames": [2143, 2196, 2264]
+    }
+  ],
+  "props": [
+    {
+      "id": "buried_rail_z0",
+      "keywords": [],
+      "aabb": [0.3, 0.0, -2.1, 1.35, 0.35, -1.1],
+      "grounded": true,
+      "visibleFrames": [0, 165]
+    },
+    {
+      "id": "sign_1902_q",
+      "keywords": [],
+      "aabb": [1.45, 0.0, -2.15, 2.05, 1.45, -1.65],
+      "grounded": true,
+      "visibleFrames": [0, 165]
+    },
+    {
+      "id": "cutaway_trench_z1",
+      "keywords": [],
+      "aabb": [-1.8, 0.0, -151.8, 1.8, 0.1, -149.2],
+      "grounded": true,
+      "visibleFrames": [165, 310]
+    },
+    {
+      "id": "sign_kvr_relic",
+      "keywords": [],
+      "aabb": [0.55, 0.0, -150.7, 1.35, 1.6, -150.25],
+      "grounded": true,
+      "visibleFrames": [165, 310]
+    },
+    {
+      "id": "survey_desk_z2",
+      "keywords": ["1902"],
+      "aabb": [-0.55, 0.0, -300.35, 0.55, 0.85, -299.75],
+      "grounded": true,
+      "visibleFrames": [310, 482]
+    },
+    {
+      "id": "kdh_crates_z2",
+      "keywords": [],
+      "aabb": [1.65, 0.0, -301.2, 2.35, 0.95, -300.4],
+      "grounded": true,
+      "visibleFrames": [310, 482]
+    },
+    {
+      "id": "sign_35km",
+      "keywords": ["35"],
+      "aabb": [-0.25, 0.0, -450.55, 0.45, 1.65, -450.05],
+      "grounded": true,
+      "visibleFrames": [482, 615]
+    },
+    {
+      "id": "ridge_track_z3",
+      "keywords": [],
+      "aabb": [-4.5, 0.0, -451.8, 4.5, 0.12, -450.9],
+      "grounded": true,
+      "visibleFrames": [482, 615]
+    },
+    {
+      "id": "ewing_monorail_z4",
+      "keywords": [],
+      "aabb": [-0.95, 0.0, -600.85, 1.75, 1.35, -599.65],
+      "grounded": true,
+      "visibleFrames": [615, 858]
+    },
+    {
+      "id": "sign_monorail_z4",
+      "keywords": [],
+      "aabb": [-0.45, 0.0, -601.75, 0.55, 1.85, -601.25],
+      "grounded": true,
+      "visibleFrames": [615, 858]
+    },
+    {
+      "id": "ewing_wheels_z5",
+      "keywords": [],
+      "aabb": [-1.2, 0.0, -750.8, 1.6, 1.45, -749.35],
+      "grounded": true,
+      "visibleFrames": [858, 1088]
+    },
+    {
+      "id": "sign_ewing_z5",
+      "keywords": [],
+      "aabb": [1.85, 0.0, -750.9, 2.65, 1.75, -750.4],
+      "grounded": true,
+      "visibleFrames": [858, 1088]
+    },
+    {
+      "id": "roadside_wall_z6",
+      "keywords": [],
+      "aabb": [-3.0, 0.0, -901.6, 3.0, 0.9, -901.1],
+      "grounded": true,
+      "visibleFrames": [1088, 1153]
+    },
+    {
+      "id": "steam_loco_z7",
+      "keywords": ["1908"],
+      "aabb": [-1.75, 0.0, -1051.2, 1.55, 2.45, -1049.65],
+      "grounded": true,
+      "visibleFrames": [1153, 1425]
+    },
+    {
+      "id": "station_platform_z7",
+      "keywords": [],
+      "aabb": [-3.5, 0.0, -1049.45, 3.5, 0.1, -1048.1],
+      "grounded": true,
+      "visibleFrames": [1153, 1425]
+    },
+    {
+      "id": "sign_route_z7",
+      "keywords": [],
+      "aabb": [1.9, 0.0, -1050.8, 2.95, 2.25, -1050.3],
+      "grounded": true,
+      "visibleFrames": [1153, 1425]
+    },
+    {
+      "id": "ropeway_tower_z8",
+      "keywords": [],
+      "aabb": [-0.65, 0.0, -1201.4, 0.65, 3.4, -1200.2],
+      "grounded": true,
+      "visibleFrames": [1425, 1612]
+    },
+    {
+      "id": "sign_ropeway_z8",
+      "keywords": [],
+      "aabb": [1.8, 0.0, -1200.9, 2.8, 1.95, -1200.4],
+      "grounded": true,
+      "visibleFrames": [1425, 1612]
+    },
+    {
+      "id": "flood_bridge_z9",
+      "keywords": ["1924"],
+      "aabb": [-0.45, 0.0, -1351.8, 2.65, 2.15, -1349.8],
+      "grounded": true,
+      "visibleFrames": [1612, 1761]
+    },
+    {
+      "id": "sign_1924_z9",
+      "keywords": ["1924"],
+      "aabb": [-0.35, 0.0, -1349.45, 0.35, 1.55, -1349.05],
+      "grounded": true,
+      "visibleFrames": [1612, 1761]
+    },
+    {
+      "id": "abandoned_bed_z10",
+      "keywords": [],
+      "aabb": [-2.5, 0.0, -1501.8, 2.5, 0.12, -1499.2],
+      "grounded": true,
+      "visibleFrames": [1761, 1885]
+    },
+    {
+      "id": "tata_office_z11",
+      "keywords": [],
+      "aabb": [-0.45, 0.0, -1653.5, 2.85, 3.6, -1650.4],
+      "grounded": true,
+      "visibleFrames": [1885, 1977]
+    },
+    {
+      "id": "sign_tata_z11",
+      "keywords": [],
+      "aabb": [-0.35, 0.0, -1649.8, 0.55, 1.65, -1649.35],
+      "grounded": true,
+      "visibleFrames": [1885, 1977]
+    },
+    {
+      "id": "aluminium_bridge_z12",
+      "keywords": [],
+      "aabb": [-0.7, 0.0, -1802.2, 2.9, 2.6, -1799.8],
+      "grounded": true,
+      "visibleFrames": [1977, 2082]
+    },
+    {
+      "id": "sign_aluminium_z12",
+      "keywords": [],
+      "aabb": [-0.55, 0.0, -1799.55, 0.35, 1.6, -1799.15],
+      "grounded": true,
+      "visibleFrames": [1977, 2082]
+    },
+    {
+      "id": "top_ruins_z13",
+      "keywords": [],
+      "aabb": [0.25, 0.0, -1952.5, 2.45, 2.9, -1950.2],
+      "grounded": true,
+      "visibleFrames": [2082, 2270]
+    },
+    {
+      "id": "sign_ruins_z13",
+      "keywords": [],
+      "aabb": [-0.25, 0.0, -1949.9, 0.55, 1.55, -1949.5],
+      "grounded": true,
+      "visibleFrames": [2082, 2270]
+    }
+  ],
+  "flags": {
+    "poseSnapNoIdleBounce": true,
+    "staticBeatFaces": true,
+    "noBlinkWhileSpeaking": true,
+    "lipSyncNarrator": false,
+    "postGrainMax": 0.006,
+    "noInkCards": true
+  }
+}

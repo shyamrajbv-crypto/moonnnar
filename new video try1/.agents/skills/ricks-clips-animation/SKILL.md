@@ -1,0 +1,44 @@
+---
+name: ricks-clips-animation
+description: "Build high-retention 9:16 vertical animated story Shorts (45-68s, 30fps) in the authentic Ricks Clips / Brain Snack v5.1 hybrid 2D-cards-in-3D style using outline-FREE multi-part PBR Blender 5.2 GPU sets (open-spoked vehicles, I-beam tracks, rotary phones, geometry-nodes ink opt-in via --ink), 10-14 multi-location spaces with animated 3D props, crisp snap-and-hold 30fps sprites (`900x1680` / `designH: 1120` / `soleY: 1080` top-hat clearance, 3-phase `jumpState` crouch anticipation + 3D `pos[1]` jump arcs, grounded runs, facing-aligned hand-held props), pure white bold libass captions, 40-check plan validation, Fish Audio s2-pro + Whisper sync, static expressive beat faces, and mastered SFX. Use whenever creating an animated Short like Ricks Clips or Brain Snack."
+---
+
+# Ricks Clips / Brain Snack Animated Short Pipeline (v5.1)
+
+Every generated Short lives inside its own subfolder of the current project workspace (for example `./my-story-short/`). Copy `assets/starter/` as the clean project baseline, never overwriting existing user projects unless asked.
+
+Read [references/style-bible.md](references/style-bible.md), [references/visual-spec.md](references/visual-spec.md), and [references/audio-tts.md](references/audio-tts.md) before authoring scenes or voiceover.
+
+## Workflow Summary (4 Steps + Parallel Roles)
+
+Follow this structured interactive pipeline so timing, location pacing, elasticity, and 9:16 framing are verified BEFORE expensive renders:
+
+1. **Topic to 3 Story Pitches & Voice Lock:**
+   - Given a user topic, propose **3 strange-but-true story pitches** (hook + twist + climax payoff) and let the user pick one (or pick the strongest hook directly if the user already specified the exact story).
+   - Keep **Fish Audio `s2-pro`** automatic default voice active unless the user explicitly asks for another voice (`FISH_REF_ID="b0204e37cbc94a16954c78697b844af2"` English US Shorts Storyteller, `"090af282b9204275ace6fd7aecbf5748"` Indonesian Baritone; requires `FISH_API_KEY`).
+
+2. **Script, Audio Synthesis & Unified `public/plan.json`:**
+   - Write `scripts/gen_voice.py` (`SCRIPT_LINES` targeting `3.5-4.1 w/s`, gaps `0.15-0.28s`, lead-in `<= 0.10s`).
+   - Run `python scripts/gen_voice.py` to generate `public/audio/voice.wav` and word-aligned `public/audio/words.json`.
+   - Author `public/plan.json` with <= 12 top-level shots (`avg >= 4.5s`) hosting **10-14 distinct 3D locations/vantage spaces** via `planned` whip/teleport frames, continuous `camStart -> camEnd` paths, settle `landFrames` on key punch words, early hero face (`<= 2.5s`), discrete `poseTransitions`, silence-only `blinkFrames`, lighting shifts (`day` / `interior` / `night` / `golden`), keyword-bound 3D props + AABBs, and packaging metadata.
+   - **Pre-Render Gate:** Run `python scripts/validate_plan.py public/plan.json public/audio/words.json` and fix any `FAIL` across all 40 checks before building/rendering frames!
+
+3. **Build Multi-Location PBR Sets, Animated 3D Props & Elastic Cast + Preview Gate:**
+   - **Set Builder (`scripts/blender_scene.py` + `src/scene/world.ts`):** Build **10-14 distinct 3D sets/zones** placed cleanly in non-overlapping Y corridors (`bl_y = 0, 150, 300, ...` toggled per frame via `hide_render` in `update_frame(frame, scene, cam, target, state)` so EEVEE stays ~0.5-0.9s/frame!) and craft **multi-part beveled `bmesh` hero vehicles/props** rather than raw primitive discs/cubes (hollow open-spoked wheels on unrotated XZ Empty pivots synced to piston/coupling rods, slatted cowcatchers, beveled I-beam rails + sleepers + trapezoidal ballast, tilted rotary phones, saucered coffee cups) driven inside `update_frame` (seals, sliding contracts, passing poles/trees, spinning wheels/rods, red/blue sirens). Never float autonomous 3D hand props (`stamp`, `mug`, `phone`) over empty 2D hands when the character is holding them. Keep **3D world geometry outline-FREE clean PBR** by default (`#1f1526` bold ink outlines live strictly on 2D character/FX cards, matching authentic `@RicksClips3000`; pass `--ink` only if intentionally stylized).
+   - **Camera & Acting Director (`src/scene/story.ts`, `src/scene/cards.ts`):**
+     - Implement **high-tempo `KEYS` camera choreography + `lightAt(f)`**: combine tight cafe/interior openers, fast horizontal whips onto crisp 2D/3D signage, wide ensemble frames (`5+` cast around tables), unobstructed trackside locomotive/vehicle sweeps, towering upward crane tilts, continuous chase tracking (synced cleanly to `posAt` `u` spans!), and `9:16` horizontal width budgeting (`horiz = 2 * dist * tan(vfov/2) * 9/16`) so hats, bosses, and signage never clip off screen edges. Export `camPath` + per-frame `light` into Blender via `export-cards.mjs --story src/scene/story.ts`.
+     - Drive characters at **30fps on ones** (`addLivingSeq`) on tall top-hat-safe cards (`width: 900, height: 1680, designW: 600, designH: 1120, soleY: 1080`, `heightM: 2.15`) so crowns never slice against the PNG top edge. Use **snap-and-hold pose discipline** (`springBounce`, `squash`, `spineCurve`, `headOff` strictly on snappy 6-12f transition/impact accents, never nonstop idle wobble), **3-phase `jumpState` leaps** (6f `knees` crouch anticipation -> 3D `pos[1]` arc with folded airborne knees -> 7f landing catch), **grounded `"run"` cycles** (`runHop` only at full stride apex), **`facing`-aligned single-hand props** (`armR` override handles active `"stamp"` slams cleanly inside the character fist), circular `eyeLook`, `browLift`, `0.7-1.4s` shaped 4-frame `blinkValueAt` blinks covering swaps, and comic FX (`fxSparkles`, `fxBurst`, `fxCreak`, `fxHatSteam`, `fxIdeaBulb`, `fxPhoneRing`), while **keeping `mouthOpen: "auto"` static expressive beat faces during third-person narration**.
+   - **Multi-Zone Smoke Preview Gate:** Run `npx tsc --noEmit`, export cards via `export-cards.mjs`, and render `--frames-list` covering **every single zone and animated prop** in Blender (`--engine EEVEE --samples 6 --scale 1.0 --format JPEG`, outline-FREE default) into `out/blender_preview`, inspecting **every frame via `read_file`** to catch framing crops, foreground occlusion, dark interiors, or double-prop overlaps BEFORE running full render.
+
+4. **Render Final Video (Stage-2 Blender 5.2 GPU Required for Authentic Look) & QA Packaging:**
+   - **Cinema Final (Stage-2 Blender 5.2 GPU):**
+     1. Export batched transparent 30fps kinetic actor/FX/signage PNGs (`BATCH = 20`) + `camPath` with `node scripts/export-cards.mjs --entry src/scene/cards.ts --story src/scene/story.ts --out out/cards`. Note: keep card keys Windows-safe (no `|`, `:`, `*`, `?`, `/`, `\`).
+     2. Render all Stage-2 Blender frames (`out/blender_frames/frame_XXXX.jpg` via `--format JPEG --samples 6`; reuse partial `--frames A-B` range patches when only specific camera frames change!).
+     3. Run `python scripts/make_audio.py` (`-15.0 LUFS` voice + SFX + underscore), and composite crisp pure white bold captions (`Arial Black`, `98px` in ASS `PlayResY:1920`, `#FFFFFF` + `10px` `#000000` stroke, `MarginV=530`; pass `--yellow-emphasis` only if yellow keyword pops are desired) + audio via `node scripts/composite_stage2.mjs --frames out/blender_frames --format jpg --audio public/audio/mix.wav --out out/final.mp4`.
+   - **Fast Stage-1 Blocking Option ONLY:** Flip `ENABLE_AUDIO = true`, run `python scripts/make_audio.py`, run `node scripts/render-video.mjs` (`--scale 1.3333`), and mux `public/audio/mix.wav` with FFmpeg.
+   - **Final Automated & Visual QA:** Run `python scripts/short_qa.py out/final.mp4 out/qa_report public/plan.json`, build comparison strips (`sbs_sheet.py` + `10fps` `motion_check` strip), inspect `sheet_*.jpg` visually via `read_file` to verify headroom at leap peaks, zero black/frozen spans, clean lighting transitions, and deliver a `5-7` word Title Case YouTube Title, concise `1-2` sentence Description, and 4 hashtags.
+
+## Bundled Skill Resources
+- **Engine & Starter Template:** [assets/starter/](assets/starter/) (`toon.ts`, `atmosphere.ts`, `billboard.ts`, `worldBase.ts`, `cardshade.ts`, `ink.ts`, `lensblur.ts`, `grade.ts`, `lights.ts`, `CaptionsOverlay.tsx`, `ShortComposition.tsx`, `story.ts`, `cards.ts`, `plan.json`)
+- **Validation & Render Scripts:** [scripts/validate_plan.py](scripts/validate_plan.py), [scripts/export-cards.mjs](scripts/export-cards.mjs), [scripts/blender_render.py](scripts/blender_render.py), [scripts/composite_stage2.mjs](scripts/composite_stage2.mjs), [scripts/short_qa.py](scripts/short_qa.py), [scripts/sbs_sheet.py](scripts/sbs_sheet.py), [scripts/render-stills.mjs](scripts/render-stills.mjs), [scripts/render-video.mjs](scripts/render-video.mjs)
+- **References:** [references/style-bible.md](references/style-bible.md), [references/visual-spec.md](references/visual-spec.md), [references/audio-tts.md](references/audio-tts.md)
