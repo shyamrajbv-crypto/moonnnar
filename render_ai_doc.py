@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import gc
-import inspect
 import json
 import math
 import subprocess
@@ -153,12 +152,12 @@ def generate_keyframes(storyboard: dict[str, Any], preview_only: bool = False) -
             use_karras_sigmas=True,
             algorithm_type="dpmsolver++",
         )
-        pipe.enable_model_cpu_offload()
         if getattr(pipe, "vae", None) is not None:
             if hasattr(pipe.vae, "enable_slicing"):
                 pipe.vae.enable_slicing()
             if hasattr(pipe.vae, "enable_tiling"):
                 pipe.vae.enable_tiling()
+        pipe.enable_model_cpu_offload()
 
         for i, shot in enumerate(missing, 1):
             out_kf = KEYFRAME_DIR / f"{shot['id']}.png"
@@ -225,8 +224,7 @@ def encode_ltx_prompts_4bit(shots: list[dict[str, Any]], neg_prompt: str) -> dic
     Keeps Colab free tier System RAM (<12.7 GB) and VRAM (<15 GB) safe.
     """
     import torch
-    from diffusers import LTXImageToVideoPipeline
-    from transformers import BitsAndBytesConfig, T5EncoderModel, T5TokenizerFast
+    from transformers import AutoTokenizer, BitsAndBytesConfig, T5EncoderModel
 
     log(f"Stage 2A: Loading 4-bit T5EncoderModel from {LTX_MODEL_ID} to pre-encode {len(shots)} prompts...")
     quant_cfg = BitsAndBytesConfig(
@@ -234,7 +232,7 @@ def encode_ltx_prompts_4bit(shots: list[dict[str, Any]], neg_prompt: str) -> dic
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
     )
-    tokenizer = T5TokenizerFast.from_pretrained(LTX_MODEL_ID, subfolder="tokenizer")
+    tokenizer = AutoTokenizer.from_pretrained(LTX_MODEL_ID, subfolder="tokenizer")
     text_encoder = T5EncoderModel.from_pretrained(
         LTX_MODEL_ID,
         subfolder="text_encoder",
@@ -243,39 +241,29 @@ def encode_ltx_prompts_4bit(shots: list[dict[str, Any]], neg_prompt: str) -> dic
         low_cpu_mem_usage=True,
         device_map={"": 0},
     )
-    text_pipe = LTXImageToVideoPipeline.from_pretrained(
-        LTX_MODEL_ID,
-        text_encoder=text_encoder,
-        tokenizer=tokenizer,
-        transformer=None,
-        vae=None,
-        torch_dtype=torch.float16,
-    )
+    text_encoder.eval()
 
-    sig = inspect.signature(text_pipe.encode_prompt)
+    def _encode_one(text: str) -> tuple[Any, Any]:
+        toks = tokenizer(
+            text,
+            padding="max_length",
+            max_length=128,
+            truncation=True,
+            return_tensors="pt",
+        )
+        ids = toks.input_ids.to("cuda")
+        mask = toks.attention_mask.to("cuda")
+        emb = text_encoder(ids, attention_mask=mask)[0].to(dtype=torch.float16)
+        return emb.to("cpu"), mask.to("cpu")
+
     embeds_cache: dict[str, tuple[Any, ...]] = {}
-
     with torch.inference_mode():
+        n_emb, n_mask = _encode_one(neg_prompt)
         for shot in shots:
-            kw: dict[str, Any] = {
-                "prompt": shot["motion_prompt"],
-                "negative_prompt": neg_prompt,
-                "do_classifier_free_guidance": True,
-                "num_videos_per_prompt": 1,
-                "max_sequence_length": 128,
-                "device": torch.device("cuda"),
-            }
-            if "dtype" in sig.parameters:
-                kw["dtype"] = torch.float16
-            p_emb, p_mask, n_emb, n_mask = text_pipe.encode_prompt(**kw)
-            embeds_cache[shot["id"]] = (
-                p_emb.to("cpu", dtype=torch.float16),
-                p_mask.to("cpu"),
-                n_emb.to("cpu", dtype=torch.float16),
-                n_mask.to("cpu"),
-            )
+            p_emb, p_mask = _encode_one(shot["motion_prompt"])
+            embeds_cache[shot["id"]] = (p_emb, p_mask, n_emb, n_mask)
 
-    del text_pipe, text_encoder, tokenizer
+    del text_encoder, tokenizer
     clear_torch_mem()
     log("Stage 2A: All motion prompts encoded and T5 memory completely freed.")
     return embeds_cache
