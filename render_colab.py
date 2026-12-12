@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Google Colab Hardware NVIDIA GPU Renderer for Munnar Kundala Valley 3D Short.
-Serves the Three.js WebGL2 app on localhost, launches headless Chromium with
-ANGLE/EGL NVIDIA hardware acceleration at 1080x1920 (deviceScaleFactor=2 SSAA),
+Serves the Three.js WebGL2 app on localhost, launches Google Chrome / Chromium
+with NVIDIA Vulkan/EGL hardware acceleration at 1080x1920 (deviceScaleFactor=2 SSAA),
 verifies UNMASKED_RENDERER_WEBGL is NVIDIA (failing loudly on SwiftShader):
   - python3 render_colab.py --preview -> renders 8 key 1080x1920 sample frames + contact sheet
   - python3 render_colab.py           -> renders all 2,270 frames (75.65s @ 30fps) into munnar_final_hq.mp4
@@ -14,6 +14,7 @@ import http.server
 import io
 import json
 import os
+import shutil
 import socketserver
 import subprocess
 import sys
@@ -92,8 +93,8 @@ def prepare_audio_and_subtitles():
     subprocess.run([sys.executable, "src/subtitles/malayalam_karaoke.py", "--fps", str(FPS)], cwd=ROOT, check=True)
 
 
-def verify_nvidia_webgl(page):
-    info = page.evaluate(
+def get_webgl_info(page) -> dict:
+    return page.evaluate(
         """() => {
             const c = document.createElement('canvas');
             const gl = c.getContext('webgl2') || c.getContext('webgl');
@@ -105,14 +106,86 @@ def verify_nvidia_webgl(page):
             };
         }"""
     )
-    print(f"UNMASKED_VENDOR_WEBGL   : {info['vendor']}")
-    print(f"UNMASKED_RENDERER_WEBGL : {info['renderer']}")
-    r_low = (info["renderer"] or "").lower()
-    if "swiftshader" in r_low or "llvmpipe" in r_low or "software" in r_low or "nvidia" not in r_low:
-        raise RuntimeError(
-            f"GPU check FAILED! Expected NVIDIA hardware WebGL renderer, got: {info['renderer']!r}. "
-            "Make sure Colab Runtime is set to GPU (T4/L4) and NVIDIA EGL libraries are active."
-        )
+
+
+def is_nvidia_hw(info: dict) -> bool:
+    r = (info.get("renderer") or "").lower()
+    if any(bad in r for bad in ("swiftshader", "llvmpipe", "software", "no_webgl")):
+        return False
+    return ("nvidia" in r) or ("tesla" in r) or ("geforce" in r) or ("quadro" in r) or ("l4" in r)
+
+
+def launch_nvidia_browser(p):
+    env = {
+        **os.environ,
+        "VK_ICD_FILENAMES": os.environ.get("VK_ICD_FILENAMES", "/etc/vulkan/icd.d/nvidia_icd.json"),
+        "__EGL_VENDOR_LIBRARY_FILENAMES": os.environ.get(
+            "__EGL_VENDOR_LIBRARY_FILENAMES", "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+        ),
+        "__GLX_VENDOR_LIBRARY_NAME": os.environ.get("__GLX_VENDOR_LIBRARY_NAME", "nvidia"),
+    }
+
+    chrome_bin = shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium-browser")
+    base_args = [
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu-sandbox",
+        f"--window-size={W},{H}",
+    ]
+
+    strategies = []
+    if chrome_bin:
+        strategies.extend([
+            ("google-chrome + Vulkan (headless)", dict(executable_path=chrome_bin, headless=True, args=base_args + ["--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"])),
+            ("google-chrome + EGL (headless)", dict(executable_path=chrome_bin, headless=True, args=base_args + ["--use-gl=angle", "--use-angle=egl"])),
+            ("google-chrome + Vulkan (xvfb headed)", dict(executable_path=chrome_bin, headless=False, args=base_args + ["--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan"])),
+            ("google-chrome + GL/EGL (xvfb headed)", dict(executable_path=chrome_bin, headless=False, args=base_args + ["--use-gl=angle", "--use-angle=gl"])),
+        ])
+    else:
+        strategies.extend([
+            ("channel=chrome + Vulkan (headless)", dict(channel="chrome", headless=True, args=base_args + ["--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"])),
+            ("channel=chrome + EGL (headless)", dict(channel="chrome", headless=True, args=base_args + ["--use-gl=angle", "--use-angle=egl"])),
+        ])
+
+    strategies.extend([
+        ("playwright chromium + Vulkan (headless)", dict(headless=True, args=base_args + ["--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"])),
+        ("playwright chromium + EGL (headless)", dict(headless=True, args=base_args + ["--use-gl=angle", "--use-angle=egl"])),
+        ("playwright chromium + Vulkan (xvfb headed)", dict(headless=False, args=base_args + ["--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan"])),
+    ])
+
+    last_info = {"vendor": "NONE", "renderer": "NONE"}
+    for label, kw in strategies:
+        if not kw.get("headless", True) and not env.get("DISPLAY"):
+            continue
+        print(f"  Probing GPU strategy: {label}...")
+        browser = None
+        try:
+            browser = p.chromium.launch(env=env, **kw)
+            context = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=2)
+            page = context.new_page()
+            page.goto("about:blank")
+            info = get_webgl_info(page)
+            last_info = info
+            print(f"    UNMASKED_VENDOR_WEBGL   : {info['vendor']}")
+            print(f"    UNMASKED_RENDERER_WEBGL : {info['renderer']}")
+            if is_nvidia_hw(info):
+                print(f"  -> NVIDIA GPU ACTIVE via [{label}]!")
+                return browser, context, page
+            browser.close()
+        except Exception as e:
+            print(f"    Strategy [{label}] failed: {e}")
+            if browser:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
+
+    raise RuntimeError(
+        f"GPU check FAILED! Every browser launch fell back to non-NVIDIA renderer: {last_info['renderer']!r}. "
+        "Verify /usr/share/glvnd/egl_vendor.d/10_nvidia.json, /etc/vulkan/icd.d/nvidia_icd.json, and Colab T4 GPU runtime."
+    )
 
 
 def render_previews(page, tl: dict):
@@ -200,35 +273,15 @@ def main():
 
     srv, port = start_static_server()
     url = f"http://127.0.0.1:{port}/index.html?w={W}&h={H}"
-    print(f"[3/4] Launching Headless Chromium (NVIDIA EGL, {W}x{H} @ 2x SSAA) -> {url}")
+    print(f"[3/4] Probing Headless Chrome/Chromium NVIDIA GPU ({W}x{H} @ 2x SSAA) -> {url}")
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=[
-                    "--use-gl=angle",
-                    "--use-angle=egl",
-                    "--enable-webgl",
-                    "--ignore-gpu-blocklist",
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                    "--disable-gpu-sandbox",
-                    f"--window-size={W},{H}",
-                ],
-            )
-            context = browser.new_context(
-                viewport={"width": W, "height": H},
-                device_scale_factor=2,
-            )
-            page = context.new_page()
+            browser, context, page = launch_nvidia_browser(p)
 
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("console", lambda m: print(f"[browser:{m.type}] {m.text}") if m.type == "error" else None)
-
-            page.goto("about:blank")
-            verify_nvidia_webgl(page)
 
             page.goto(url, wait_until="domcontentloaded")
             page.wait_for_function("window.ready === true", timeout=120_000)
