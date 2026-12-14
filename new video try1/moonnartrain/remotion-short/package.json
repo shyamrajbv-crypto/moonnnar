@@ -1,0 +1,27 @@
+{
+  "name": "kundala-valley-short",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion + Three.js 9:16 animated short: Kundala Valley Railway (Munnar, 1902-1924)",
+  "scripts": {
+    "dev": "remotion studio",
+    "still": "remotion still src/index.ts KundalaShort out/preview.png --browser-executable=/data/user/0/ai.antigem/files/usr/bin/chromium-browser --gl=angle --angle-backend=swiftshader",
+    "build": "remotion render src/index.ts KundalaShort out/kundala_short.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.250",
+    "@remotion/media-utils": "^4.0.250",
+    "@remotion/three": "^4.0.250",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3"
+  }
+}
